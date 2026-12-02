@@ -96,14 +96,11 @@ function CoverMedia({ p }: { p: Project }) {
   );
 }
 
-function TitleRow({ p, id }: { p: Project; id: string }) {
+function TitleRow({ p }: { p: Project }) {
   const link = primaryLink(p);
   return (
     <div className="flex items-baseline justify-between gap-4">
       <h3 className="font-bold">
-        <span className="text-fg-dim" aria-hidden="true">
-          {id}
-        </span>{" "}
         {link ? (
           <a href={link.href} target="_blank" rel="noopener noreferrer">
             {p.title}
@@ -126,11 +123,11 @@ function Stack({ p }: { p: Project }) {
   );
 }
 
-function ProjectCard({ p, id }: { p: Project; id: string }) {
+function ProjectCard({ p }: { p: Project }) {
   return (
     <li className="card">
       <CoverMedia p={p} />
-      <TitleRow p={p} id={id} />
+      <TitleRow p={p} />
       <div className="pt-2">
         <p className="[overflow-wrap:anywhere]">{p.summary}</p>
         {p.outcome && <Outcome text={p.outcome} />}
@@ -165,12 +162,8 @@ export default async function Home() {
       <section aria-labelledby="work" className="mt-16">
         <SectionHeading id="work" text="work" />
         <ul className="mt-8 grid gap-x-10 gap-y-14 lg:grid-cols-2">
-          {projects.map((p, i) => (
-            <ProjectCard
-              key={p.slug}
-              p={p}
-              id={String(i + 1).padStart(2, "0")}
-            />
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} p={p} />
           ))}
         </ul>
       </section>
