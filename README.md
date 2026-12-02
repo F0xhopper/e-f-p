@@ -68,12 +68,14 @@ To take a project down, remove the topic.
 
 Set `GITHUB_TOKEN` (locally in `.env.local`, and in the Vercel project) to a
 fine-grained personal access token with read-only **Contents** and
-**Metadata** access to the repos to show. Without it only public repos appear.
+**Metadata** access to the repos to show. Without it GitHub only returns public
+repos, so the private ones (Importo, Acta, Lingua) are shown from copies kept
+in `localProjects`; those copies do not follow changes made in the repos.
 Private repos never get a `source` link.
 
 ### Work that is not in my GitHub account
 
-Client and company projects are listed in `localProjects` in
+Client and company projects are also listed in `localProjects` in
 [app/lib/projects.ts](app/lib/projects.ts), with covers in `public/shots/`.
 
 ## Running locally
