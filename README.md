@@ -58,8 +58,9 @@ Every field is optional. Without the file the card falls back to the repo:
 gif) or a video (mp4, webm). For a video, add `"poster": "cover.webp"` to show
 a still until it plays. Aim for 16:10, around 1600px wide; keep clips short
 and small, since they are streamed through this site. Covers are served by
-`/media/<repo>/<file>`, which only exposes `.portfolio/` of tagged repos, so
-treat everything in that folder as public even when the repo is private.
+`/media/<repo>/<file>`, which exposes the media files in a repo's `.portfolio/`
+folder and nothing else, so treat that folder as public even when the repo is
+private, for as long as it exists.
 
 To take a project down, remove the topic.
 

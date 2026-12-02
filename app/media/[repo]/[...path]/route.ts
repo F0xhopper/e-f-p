@@ -1,8 +1,8 @@
-import { fetchRaw, getGithubRepoNames } from "../../../lib/github.ts";
+import { fetchRaw } from "../../../lib/github.ts";
 
-// Serves files from the `.portfolio/` folder of repos tagged for the
-// portfolio, so covers work for private repos too. Nothing outside that
-// folder, and no repo without the topic, is reachable.
+// Serves media from the `.portfolio/` folder of my repos, so covers work for
+// private repos too. The folder is the opt-in: nothing outside it is
+// reachable, and a repo without one answers 404.
 
 const TYPES: Record<string, string> = {
   webp: "image/webp",
@@ -28,8 +28,7 @@ export async function GET(
   const escapes = file
     .split(/[\\/]/)
     .some((s) => s === "" || s === "." || s === "..");
-  if (!type || escapes) return notFound();
-  if (!(await getGithubRepoNames()).includes(repo)) return notFound();
+  if (!type || escapes || !/^(?!\.+$)[\w.-]+$/.test(repo)) return notFound();
 
   const range = request.headers.get("range");
   const upstream = await fetchRaw(repo, file, {

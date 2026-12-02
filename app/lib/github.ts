@@ -145,10 +145,6 @@ function toProject(repo: Repo, m: Record<string, unknown>): Project {
   };
 }
 
-export async function getGithubRepoNames(): Promise<string[]> {
-  return (await listRepos()).map((r) => r.name);
-}
-
 export async function getGithubProjects(): Promise<Project[]> {
   const repos = await listRepos();
   return Promise.all(
