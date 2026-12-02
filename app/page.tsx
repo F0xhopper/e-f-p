@@ -1,6 +1,10 @@
-import Image from "next/image";
 import Banner from "./components/Banner";
-import { about, hire, profile, projects, type Project } from "./lib/content";
+import CoverVideo from "./components/CoverVideo";
+import { about, hire, profile } from "./lib/content";
+import { getProjects, type Project } from "./lib/projects";
+
+// Project data comes from GitHub; re-read it at most once an hour.
+export const revalidate = 3600;
 
 function ContactLinks() {
   const pad = Math.max(...profile.links.map((l) => l.label.length)) + 2;
@@ -54,23 +58,25 @@ function Outcome({ text }: { text: string }) {
 }
 
 function primaryLink(p: Project) {
-  return p.links?.find((l) => l.label === "site") ?? p.links?.[0];
+  return p.links.find((l) => l.label === "site") ?? p.links[0];
 }
 
-const SHOW_SHOTS = false;
-
-function Shot({ p }: { p: Project }) {
-  if (!SHOW_SHOTS || !p.shot) return null;
+function CoverMedia({ p }: { p: Project }) {
+  if (!p.cover) return null;
   const link = primaryLink(p);
-  const img = (
-    <Image
-      src={p.shot.src}
-      alt={p.shot.alt}
-      width={p.shot.width}
-      height={p.shot.height}
-      sizes="(min-width: 1024px) 34rem, 100vw"
-    />
-  );
+  const media =
+    p.cover.kind === "video" ? (
+      <CoverVideo
+        src={p.cover.src}
+        poster={p.cover.poster}
+        label={p.cover.alt}
+      />
+    ) : (
+      // Covers are served from each project's repo by /media, already sized
+      // for the card, so they skip the image optimizer.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={p.cover.src} alt={p.cover.alt} loading="lazy" decoding="async" />
+    );
   return (
     <div className="shot mb-4">
       {link ? (
@@ -81,22 +87,22 @@ function Shot({ p }: { p: Project }) {
           tabIndex={-1}
           aria-hidden="true"
         >
-          {img}
+          {media}
         </a>
       ) : (
-        img
+        media
       )}
     </div>
   );
 }
 
-function TitleRow({ p }: { p: Project }) {
+function TitleRow({ p, id }: { p: Project; id: string }) {
   const link = primaryLink(p);
   return (
     <div className="flex items-baseline justify-between gap-4">
       <h3 className="font-bold">
         <span className="text-fg-dim" aria-hidden="true">
-          {p.id}
+          {id}
         </span>{" "}
         {link ? (
           <a href={link.href} target="_blank" rel="noopener noreferrer">
@@ -112,6 +118,7 @@ function TitleRow({ p }: { p: Project }) {
 }
 
 function Stack({ p }: { p: Project }) {
+  if (p.stack.length === 0) return null;
   return (
     <p className="t-meta mt-2 text-fg-dim [overflow-wrap:anywhere]">
       {p.stack.join(" · ")}
@@ -119,13 +126,13 @@ function Stack({ p }: { p: Project }) {
   );
 }
 
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p, id }: { p: Project; id: string }) {
   return (
     <li className="card">
-      <Shot p={p} />
-      <TitleRow p={p} />
+      <CoverMedia p={p} />
+      <TitleRow p={p} id={id} />
       <div className="pt-2">
-        <p className="[overflow-wrap:anywhere]">{p.description.join(" ")}</p>
+        <p className="[overflow-wrap:anywhere]">{p.summary}</p>
         {p.outcome && <Outcome text={p.outcome} />}
         <Stack p={p} />
       </div>
@@ -133,7 +140,8 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
   return (
     <main className="term mx-auto max-w-[124ch] px-4 py-12 text-fg">
       <header className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
@@ -157,8 +165,12 @@ export default function Home() {
       <section aria-labelledby="work" className="mt-16">
         <SectionHeading id="work" text="work" />
         <ul className="mt-8 grid gap-x-10 gap-y-14 lg:grid-cols-2">
-          {projects.map((p) => (
-            <ProjectCard key={p.id} p={p} />
+          {projects.map((p, i) => (
+            <ProjectCard
+              key={p.slug}
+              p={p}
+              id={String(i + 1).padStart(2, "0")}
+            />
           ))}
         </ul>
       </section>
