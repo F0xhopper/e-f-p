@@ -1,4 +1,5 @@
-import { hire, profile, projects } from "../app/lib/content.ts";
+import { hire, profile } from "../app/lib/content.ts";
+import { getProjects } from "../app/lib/projects.ts";
 
 type Row = { where: string; href: string; status: string; ok: boolean };
 
@@ -27,11 +28,13 @@ async function probe(href: string): Promise<{ status: string; ok: boolean }> {
   }
 }
 
+const projects = await getProjects();
+
 const targets: { where: string; href: string }[] = [
   ...profile.links.map((l) => ({ where: `profile/${l.label}`, href: l.href })),
   { where: "profile/hire", href: hire.href },
   ...projects.flatMap((p) =>
-    (p.links ?? []).map((l) => ({ where: `${p.title}/${l.label}`, href: l.href }))
+    p.links.map((l) => ({ where: `${p.title}/${l.label}`, href: l.href }))
   ),
 ];
 
@@ -39,7 +42,7 @@ const rows: Row[] = await Promise.all(
   targets.map(async (t) => ({ ...t, ...(await probe(t.href)) }))
 );
 
-const unlinked = projects.filter((p) => !p.links || p.links.length === 0);
+const unlinked = projects.filter((p) => p.links.length === 0);
 
 const wWhere = Math.max(...rows.map((r) => r.where.length));
 for (const r of rows) {

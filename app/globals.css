@@ -83,15 +83,18 @@ samp {
   box-shadow: inset 0 0 0 1px var(--fg);
 }
 
-.shot img {
+.shot img,
+.shot video {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
   border: 1px solid color-mix(in srgb, var(--fg-dim) 50%, transparent);
   filter: grayscale(1);
 }
-.card:hover .shot img,
-.card:focus-within .shot img {
+.card:hover .shot :is(img, video),
+.card:focus-within .shot :is(img, video) {
   border-color: var(--fg);
 }
 
