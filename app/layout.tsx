@@ -22,12 +22,12 @@ const jetbrains = localFont({
   variable: "--font-jetbrains",
 });
 
-const title = `${profile.displayName} — ${profile.jobTitle}`;
-const description = `${profile.jobTitle}. ${profile.displayName} builds full-stack products and AI features end to end — Studio Apply, Importo, AIServe247, Lumen.`;
+const title = `${profile.displayName} | ${profile.jobTitle}`;
+const description = `${profile.displayName} is a full-stack and AI engineer building production software and AI systems.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: title, template: `%s — ${profile.displayName}` },
+  title: { default: title, template: `%s | ${profile.displayName}` },
   description,
   applicationName: profile.displayName,
   authors: [{ name: profile.displayName, url: SITE_URL }],
