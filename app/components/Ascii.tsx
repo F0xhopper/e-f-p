@@ -1,4 +1,4 @@
-import { bay, hilt, motto, sea, ship, tip } from "../lib/art";
+import { bay, castle, hilt, motto, sea, ship, tip } from "../lib/art";
 
 export default function Ascii({ art, label }: { art: string; label: string }) {
   return (
@@ -31,9 +31,14 @@ export function Aqueduct() {
     .map((row) => row.repeat(10))
     .join("\n");
   return (
-    <pre role="img" aria-label="A Roman aqueduct" className="ascii aqueduct">
-      {bays}
-    </pre>
+    <div
+      role="img"
+      aria-label="A Roman aqueduct leading to a castle"
+      className="aqueduct"
+    >
+      <pre className="ascii">{bays}</pre>
+      <pre className="ascii castle">{castle}</pre>
+    </div>
   );
 }
 

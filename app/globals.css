@@ -95,7 +95,9 @@ samp {
 
 /* Drawings: rows closer than the text's, three to every two lines. They shrink
    only when 38 characters no longer fit the screen. */
-.ascii {
+.ascii,
+.aqueduct,
+.voyage {
   font-size: min(1em, calc((100vw - 2.25rem) / 23));
   line-height: calc(var(--line) * 2 / 3);
   user-select: none;
@@ -105,6 +107,8 @@ samp {
   container-type: inline-size;
   display: flex;
 }
+.aqueduct .ascii,
+.voyage .ascii,
 .sword .ascii {
   font-size: inherit;
 }
@@ -128,8 +132,10 @@ samp {
   }
 }
 
-/* Only whole bays. */
+/* Only whole bays. The castle is six rows taller, so the bays start lower. */
 .aqueduct {
+  position: relative;
+  padding-top: calc(var(--line) * 4);
   overflow: hidden;
   width: round(down, 100%, 12ch);
 }
@@ -143,5 +149,11 @@ samp {
   position: absolute;
   top: 0;
   left: round(down, (100% - 29ch) * 0.7, 1ch);
+  background: var(--bg);
+}
+.castle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
   background: var(--bg);
 }

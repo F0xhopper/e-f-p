@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Ascii, { Aqueduct, Ship, Sword } from "./components/Ascii";
 import Banner from "./components/Banner";
 import VimKeys from "./components/VimKeys";
-import { books, hourglass } from "./lib/art";
+import { books, hourglassAndCat } from "./lib/art";
 import { profile } from "./lib/content";
 import { getProjects, type Project } from "./lib/projects";
 
@@ -84,7 +84,7 @@ const WIDE: Record<number, React.ReactNode> = {
 };
 const SLOTS: Record<number, React.ReactNode> = {
   3: <Ship />,
-  7: <Ascii art={hourglass} label="An hourglass" />,
+  7: <Ascii art={hourglassAndCat} label="An hourglass and a cat" />,
 };
 
 export default async function Home() {
