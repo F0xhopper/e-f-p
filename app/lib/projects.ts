@@ -2,124 +2,191 @@ import { getGithubProjects } from "./github.ts";
 
 export type ProjectLink = { label: string; href: string };
 
-export type Cover = {
-  kind: "image" | "video";
-  src: string;
-  alt: string;
-  poster?: string;
-};
-
 export type Project = {
   slug: string;
   title: string;
   year?: string;
-  summary: string;
-  outcome?: string;
+  tagline: string;
   stack: string[];
+  description?: string;
   links: ProjectLink[];
-  cover?: Cover;
   order?: number;
   updatedAt?: string;
 };
 
-// Projects GitHub cannot supply: work whose code lives outside my account, and
-// copies of my private repos for when no GITHUB_TOKEN is set. Everything else
-// is read from repos tagged with the `portfolio` topic, see ./github.ts. A
-// repo with the same slug replaces the entry here.
+// The cards, written here. A repo tagged with the `portfolio` topic that is not
+// listed is added from its own details, see ./github.ts.
 const localProjects: Project[] = [
   {
     slug: "studio-apply",
-    title: "studio apply",
+    title: "Studio Apply",
     year: "2025",
     order: 10,
-    stack: ["typescript", "next.js", "nestjs", "supabase", "bullmq"],
-    outcome: "in production at studioapply.com",
-    links: [{ label: "site", href: "https://studioapply.com" }],
-    cover: {
-      kind: "image",
-      src: "/shots/studio-apply.webp",
-      alt: "studio apply home page",
-    },
-    summary:
-      "full-stack studio and client portal for creative agencies. each studio gets its own subdomain, branding, and data, with pdf invoicing and transactional and campaign email built in.",
-  },
-  {
-    slug: "aiserve247",
-    title: "aiserve247",
-    year: "2024",
-    order: 60,
-    stack: ["c#", "next.js", "mongodb", "azure", "openai"],
-    outcome: "support that answers at 3am, live at aiserve247.com",
-    links: [{ label: "site", href: "https://aiserve247.com" }],
-    cover: {
-      kind: "image",
-      src: "/shots/aiserve247.webp",
-      alt: "aiserve247 home page",
-    },
-    summary:
-      "customer support chatbot with an integrated crm: automated responses to routine enquiries, with customer records and conversation history in one place.",
+    tagline: "Studio and client portal for creative agencies",
+    stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
+    description:
+      "Each studio gets its own subdomain, branding and data, with PDF invoicing and transactional and campaign email built in.",
+    links: [
+      { label: "site", href: "https://studioapply.com" },
+    ],
   },
   {
     slug: "importo",
-    title: "importo",
+    title: "Importo",
     year: "2025",
     order: 20,
-    stack: [
-      "typescript",
-      "remix",
-      "shopify api",
-      "openai",
-      "mistral ocr",
-      "bullmq",
+    tagline: "Shopify app that turns files into products",
+    stack: ["TypeScript", "Remix", "Shopify API", "OpenAI", "Mistral OCR", "BullMQ"],
+    description:
+      "Drop in a PDF catalog, spreadsheet or image and it becomes ready-to-sell products, with titles, prices, variants and inventory extracted automatically. Live on the Shopify App Store.",
+    links: [
+      { label: "site", href: "https://apps.shopify.com/importo" },
     ],
-    outcome: "live on the shopify app store, free and paid plans",
-    links: [{ label: "site", href: "https://apps.shopify.com/importo" }],
-    cover: {
-      kind: "image",
-      src: "/shots/importo.webp",
-      alt: "importo embedded in the shopify admin: import products to your store",
-    },
-    summary:
-      "drag-and-drop shopify importer that turns pdf catalogs, spreadsheets, and images into ready-to-sell products, with titles, prices, variants, and inventory extracted automatically.",
+  },
+  {
+    slug: "peritus",
+    title: "Peritus",
+    year: "2026",
+    order: 30,
+    tagline: "Research agent that builds a vetted library",
+    stack: ["Python", "FastAPI", "Postgres", "pgvector", "Rust", "Claude API"],
+    description:
+      "Give it any topic and it searches eleven kinds of source, keeps only what holds up, and answers your questions with a checked citation behind every claim.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Peritus" },
+    ],
   },
   {
     slug: "acta",
-    title: "acta",
+    title: "Acta",
     year: "2026",
     order: 40,
-    stack: [
-      "typescript",
-      "claude code",
-      "next.js",
-      "playwright",
-      "hono",
-      "vercel",
+    tagline: "Web studio that runs itself",
+    stack: ["TypeScript", "Claude Code", "Next.js", "Playwright", "Hono", "Vercel"],
+    description:
+      "It finds local businesses whose website is missing or poor, builds each one a finished site before any contact, and emails the owner the live link. The operator only approves sites and answers replies.",
+    links: [
+      { label: "site", href: "https://actastudio.co.uk" },
     ],
-    outcome: "search, design, build, deploy and follow-up on autopilot",
-    links: [{ label: "site", href: "https://actastudio.co.uk" }],
-    cover: {
-      kind: "image",
-      src: "/shots/acta.webp",
-      alt: "the acta pipeline board: businesses moving from qualified through building, sent and replied, with their details blurred",
-    },
-    summary:
-      "a build-first web studio that runs itself. it finds local businesses whose website is missing or poor, builds each one a finished site before any contact, and emails the owner the live link. the operator only approves sites and answers replies.",
+  },
+  {
+    slug: "lumen",
+    title: "Lumen",
+    year: "2026",
+    order: 50,
+    tagline: "Study companion for the Summa Theologica",
+    stack: ["TypeScript", "Next.js", "Python", "FastAPI", "Pinecone", "OpenAI"],
+    description:
+      "All 2,669 articles in English and Latin, with semantic search, notes, and an agent that reasons over the text alongside you and cites what it read.",
+    links: [
+      { label: "site", href: "https://lumen-five-tau.vercel.app" },
+      { label: "source", href: "https://github.com/F0xhopper/Lumen" },
+    ],
+  },
+  {
+    slug: "aiserve247",
+    title: "AIServe247",
+    year: "2024",
+    order: 60,
+    tagline: "Customer support chatbot with a built-in CRM",
+    stack: ["C#", "Next.js", "MongoDB", "Azure", "OpenAI"],
+    description:
+      "Automated responses to routine enquiries, with customer records and conversation history in one place.",
+    links: [
+      { label: "site", href: "https://aiserve247.com" },
+    ],
   },
   {
     slug: "lingua",
-    title: "lingua",
+    title: "Lingua",
     year: "2026",
     order: 70,
-    stack: ["rust", "axum", "next.js", "supabase", "sqlite", "claude api"],
-    outcome: "10,700 sentences of the vulgate, graded as you read",
-    links: [{ label: "site", href: "https://lingua-mocha-nine.vercel.app" }],
-    cover: {
-      kind: "image",
-      src: "/shots/lingua.webp",
-      alt: "lingua practice session: a verse from matthew in latin with one word looked up, above the translation box",
-    },
-    summary:
-      "a daily latin reading tutor built on the vulgate new testament. you read or translate a passage, it works out what you understood and what to show you next, and the words you missed come back in fresh sentences on a spaced schedule.",
+    tagline: "Daily Latin reading tutor",
+    stack: ["Rust", "Axum", "Next.js", "Supabase", "SQLite", "Claude API"],
+    description:
+      "Built on the Vulgate New Testament. You read or translate a passage, it works out what you understood and what to show you next, and the words you missed come back in fresh sentences on a spaced schedule.",
+    links: [
+      { label: "site", href: "https://lingua-mocha-nine.vercel.app" },
+    ],
+  },
+  {
+    slug: "cognita-mcp",
+    title: "Cognita",
+    year: "2026",
+    order: 80,
+    tagline: "MCP server for searching your own library",
+    stack: ["Python", "MCP", "Postgres", "pgvector", "Claude API"],
+    description:
+      "Add your PDFs and EPUBs, and your AI agent can search them by meaning and answer with citations down to the page.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Cognita-MCP" },
+    ],
+  },
+  {
+    slug: "logica",
+    title: "Logica",
+    year: "2026",
+    order: 90,
+    tagline: "Turns arguments into interactive maps",
+    stack: ["TypeScript", "React", "React Flow", "Hono", "Claude API"],
+    description:
+      "Paste an essay, article or debate and watch it stream into a map of claims, premises, evidence and objections. Quotes the model can't locate in the source get flagged.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/logica" },
+    ],
+  },
+  {
+    slug: "servite",
+    title: "Servite",
+    year: "2026",
+    order: 100,
+    tagline: "Website for a lay Catholic fraternity",
+    stack: ["TypeScript", "Next.js", "Tailwind", "Resend"],
+    description:
+      "The story, saints and feast days of the Secular Order of the Servants of Mary, with a contact form that falls back to the visitor's own mail client so nothing is lost.",
+    links: [
+      { label: "site", href: "https://servite-snowy.vercel.app" },
+      { label: "source", href: "https://github.com/F0xhopper/Servite" },
+    ],
+  },
+  {
+    slug: "altum",
+    title: "Altum",
+    year: "2026",
+    order: 110,
+    tagline: "Deep work timer for the terminal",
+    stack: ["Go", "Bubble Tea", "SQLite"],
+    description:
+      "Start a session, work until you're done, then log a short review. Everything stays in a local database, so you can see how your deep work adds up.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Altum" },
+    ],
+  },
+  {
+    slug: "origin",
+    title: "Origin",
+    year: "2026",
+    order: 120,
+    tagline: "Terminal time machine for word origins",
+    stack: ["Rust", "Ratatui", "Crossterm", "Clap"],
+    description:
+      "Run it on a word and it draws the etymology as a tree, modern form on the left and ancient root on the right, that you walk back through time with Vim keys.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Origin" },
+    ],
+  },
+  {
+    slug: "festa",
+    title: "Festa",
+    year: "2026",
+    order: 130,
+    tagline: "Traditional Roman calendar for Obsidian",
+    stack: ["TypeScript", "Obsidian API", "esbuild", "Vitest"],
+    description:
+      "Puts the feast of the day from the 1962 Missal in your daily notes, with its rank, commemorations, fasting rules and Mass readings. Works offline.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Festa" },
+    ],
   },
 ];
 
@@ -133,10 +200,7 @@ function compare(a: Project, b: Project) {
 }
 
 export async function getProjects(): Promise<Project[]> {
-  const github = await getGithubProjects();
-  const fromGithub = new Set(github.map((p) => p.slug));
-  return [
-    ...localProjects.filter((p) => !fromGithub.has(p.slug)),
-    ...github,
-  ].sort(compare);
+  const listed = new Set(localProjects.map((p) => p.slug));
+  const github = await getGithubProjects(listed);
+  return [...localProjects, ...github].sort(compare);
 }

@@ -1,4 +1,4 @@
-import type { Cover, Project, ProjectLink } from "./projects.ts";
+import type { Project, ProjectLink } from "./projects.ts";
 
 export const GITHUB_OWNER = "F0xhopper";
 export const PORTFOLIO_TOPIC = "portfolio";
@@ -6,7 +6,6 @@ export const PORTFOLIO_DIR = ".portfolio";
 export const REVALIDATE_SECONDS = 3600;
 
 const MANIFEST = "project.json";
-const VIDEO = /\.(mp4|webm)$/i;
 
 type Repo = {
   name: string;
@@ -26,18 +25,6 @@ function authHeaders(): Record<string, string> {
 }
 
 const cached = { next: { revalidate: REVALIDATE_SECONDS } };
-
-export function rawUrl(repo: string, path: string) {
-  const encoded = path.split("/").map(encodeURIComponent).join("/");
-  return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${repo}/HEAD/${PORTFOLIO_DIR}/${encoded}`;
-}
-
-export function fetchRaw(repo: string, path: string, init?: RequestInit) {
-  return fetch(rawUrl(repo, path), {
-    ...init,
-    headers: { ...init?.headers, ...authHeaders() },
-  });
-}
 
 async function listRepos(): Promise<Repo[]> {
   const q = `user:${GITHUB_OWNER} topic:${PORTFOLIO_TOPIC} fork:true`;
@@ -62,7 +49,10 @@ async function listRepos(): Promise<Repo[]> {
 }
 
 async function readManifest(repo: string): Promise<Record<string, unknown>> {
-  const res = await fetchRaw(repo, MANIFEST, cached);
+  const res = await fetch(
+    `https://raw.githubusercontent.com/${GITHUB_OWNER}/${repo}/HEAD/${PORTFOLIO_DIR}/${MANIFEST}`,
+    { ...cached, headers: authHeaders() }
+  );
   if (res.status === 404) return {};
   if (!res.ok) {
     throw new Error(`Reading ${repo}/${PORTFOLIO_DIR}/${MANIFEST}: ${res.status}`);
@@ -99,54 +89,35 @@ function defaultLinks(repo: Repo): ProjectLink[] {
   return links;
 }
 
-function mediaSrc(repo: Repo, file: string) {
-  if (/^https?:\/\//.test(file)) return file;
-  const path = file.replace(/^(\.\/)?(\.portfolio\/)?/, "");
-  const encoded = path.split("/").map(encodeURIComponent).join("/");
-  const version = Math.floor(Date.parse(repo.pushed_at) / 1000);
-  return `/media/${repo.name}/${encoded}?v=${version}`;
-}
-
-function parseCover(repo: Repo, v: unknown, title: string): Cover | undefined {
-  const file = str((v as Record<string, unknown> | null)?.src);
-  if (!file) return undefined;
-  const { alt, poster } = v as Record<string, unknown>;
-  const posterFile = str(poster);
-  return {
-    kind: VIDEO.test(file) ? "video" : "image",
-    src: mediaSrc(repo, file),
-    alt: str(alt) ?? title,
-    poster: posterFile && mediaSrc(repo, posterFile),
-  };
-}
-
 function toProject(repo: Repo, m: Record<string, unknown>): Project {
-  const title = str(m.title) ?? repo.name.toLowerCase();
   const stack = strings(m.stack);
   const topics = repo.topics.filter((t) => t !== PORTFOLIO_TOPIC);
   const links = parseLinks(m.links);
   return {
     slug: repo.name.toLowerCase(),
-    title,
+    title: str(m.title) ?? repo.name,
     year: str(m.year) ?? repo.created_at.slice(0, 4),
-    summary: str(m.summary) ?? repo.description ?? "",
-    outcome: str(m.outcome),
+    tagline: str(m.tagline) ?? repo.description ?? "",
+    description: str(m.description),
     stack: stack.length
       ? stack
       : topics.length
         ? topics
         : repo.language
-          ? [repo.language.toLowerCase()]
+          ? [repo.language]
           : [],
     links: links.length ? links : defaultLinks(repo),
-    cover: parseCover(repo, m.cover, title),
     order: typeof m.order === "number" ? m.order : undefined,
     updatedAt: repo.pushed_at,
   };
 }
 
-export async function getGithubProjects(): Promise<Project[]> {
-  const repos = await listRepos();
+export async function getGithubProjects(
+  skip: Set<string>
+): Promise<Project[]> {
+  const repos = (await listRepos()).filter(
+    (repo) => !skip.has(repo.name.toLowerCase())
+  );
   return Promise.all(
     repos.map(async (repo) => toProject(repo, await readManifest(repo.name)))
   );
