@@ -51,13 +51,26 @@ export default function VimKeys({ listId }: { listId: string }) {
         return go(visible < 0 ? last : visible);
       }
 
-      const columns =
-        getComputedStyle(list).gridTemplateColumns.split(" ").length;
-      const column = current % columns;
-      if (e.key === "j" && current < last) go(Math.min(current + columns, last));
-      if (e.key === "k") go(current - columns);
-      if (e.key === "l" && column < columns - 1) go(current + 1);
-      if (e.key === "h" && column > 0) go(current - 1);
+      // Move by where the links are on screen, as drawings take some cells. j and
+      // k go to the nearest row, and there to the link closest across.
+      const from = links[current].getBoundingClientRect();
+      const horizontal = e.key === "h" || e.key === "l";
+      const direction = e.key === "j" || e.key === "l" ? 1 : -1;
+      let best = -1;
+      let bestDistance = Infinity;
+      links.forEach((link, i) => {
+        const to = link.getBoundingClientRect();
+        const down = Math.round(to.top - from.top);
+        const across = Math.round(to.left - from.left);
+        const along = (horizontal ? across : down) * direction;
+        if (along <= 0 || (horizontal && down !== 0)) return;
+        const distance = along * 10000 + Math.abs(horizontal ? 0 : across);
+        if (distance < bestDistance) {
+          best = i;
+          bestDistance = distance;
+        }
+      });
+      go(best);
     }
 
     window.addEventListener("keydown", onKeyDown);

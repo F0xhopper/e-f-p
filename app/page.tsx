@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Ascii, { Aqueduct, Ship, Sword } from "./components/Ascii";
 import Banner from "./components/Banner";
 import VimKeys from "./components/VimKeys";
-import { books } from "./lib/art";
+import { books, hourglass } from "./lib/art";
 import { profile } from "./lib/content";
 import { getProjects, type Project } from "./lib/projects";
 
@@ -75,12 +75,16 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-// Drawings that break up the list, by how many projects come before each. Keep
-// the counts even, so none leaves a gap in the two columns.
-const BREAKS: Record<number, React.ReactNode> = {
-  2: <Aqueduct />,
-  6: <Sword />,
-  10: <Ship />,
+// Drawings among the projects, by how many projects come before each. The WIDE ones
+// span the width of the page; those in SLOTS take the place of a project. Keep the
+// cells before each wide one even, so none leaves a gap in the two columns.
+const WIDE: Record<number, React.ReactNode> = {
+  5: <Sword />,
+  10: <Aqueduct />,
+};
+const SLOTS: Record<number, React.ReactNode> = {
+  3: <Ship />,
+  7: <Ascii art={hourglass} label="An hourglass" />,
 };
 
 export default async function Home() {
@@ -105,12 +109,13 @@ export default async function Home() {
         <ul id="projects" className="cols gap-y-12">
           {projects.map((p, i) => (
             <Fragment key={p.slug}>
-              {BREAKS[i] && <li className="col-span-full">{BREAKS[i]}</li>}
+              {WIDE[i] && <li className="col-span-full">{WIDE[i]}</li>}
+              {SLOTS[i] && <li>{SLOTS[i]}</li>}
               <ProjectCard p={p} />
             </Fragment>
           ))}
-          {/* Fills the empty cell that an odd number of projects leaves. */}
-          {projects.length % 2 === 1 && (
+          {/* Fills the empty cell that an odd number of cells leaves. */}
+          {(projects.length + Object.keys(SLOTS).length) % 2 === 1 && (
             <li>
               <Ascii
                 art={books}

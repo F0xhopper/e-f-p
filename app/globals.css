@@ -135,6 +135,7 @@ samp {
 }
 
 .voyage {
+  width: round(down, 100%, 1ch);
   position: relative;
   overflow: hidden;
 }
