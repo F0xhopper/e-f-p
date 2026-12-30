@@ -105,8 +105,8 @@ export function Cat() {
   }, [ref]);
 
   return (
-    <div ref={ref} onClick={poke} role="img" aria-label="A cat asleep">
-      <pre className="ascii">{drawCat(t, since, look, pokes)}</pre>
+    <div ref={ref} onClick={poke} role="img" aria-label="A cat">
+      <pre className="ascii w-[17ch]">{drawCat(t, since, look, pokes)}</pre>
     </div>
   );
 }
@@ -115,7 +115,7 @@ export function Cathedral() {
   const { ref, poke, t, since } = useScene("cathedral", BELLS);
   return (
     <div ref={ref} onClick={poke} role="img" aria-label="A gothic cathedral">
-      <pre className="ascii">{drawCathedral(t, since)}</pre>
+      <pre className="ascii w-[17ch]">{drawCathedral(t, since)}</pre>
     </div>
   );
 }
