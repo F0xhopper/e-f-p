@@ -25,7 +25,7 @@ const localProjects: Project[] = [
     tagline: "Studio and client portal for creative agencies",
     stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
     description:
-      "Each studio gets its own subdomain, branding and data, with PDF invoicing and transactional and campaign email built in.",
+      "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
     links: [
       { label: "site", href: "https://studioapply.com" },
     ],
@@ -38,7 +38,7 @@ const localProjects: Project[] = [
     tagline: "Shopify app that turns files into products",
     stack: ["TypeScript", "Remix", "Shopify API", "OpenAI", "Mistral OCR", "BullMQ"],
     description:
-      "Drop in a PDF catalog, spreadsheet or image and it becomes ready-to-sell products, with titles, prices, variants and inventory extracted automatically. Live on the Shopify App Store.",
+      "Drop in a PDF catalog, a spreadsheet or up to 25 photos and get ready-to-sell products, with titles, prices, variants and stock filled in. Live on the Shopify App Store.",
     links: [
       { label: "site", href: "https://apps.shopify.com/importo" },
     ],
@@ -51,7 +51,7 @@ const localProjects: Project[] = [
     tagline: "Research agent that builds a vetted library",
     stack: ["Python", "FastAPI", "Postgres", "pgvector", "Rust", "Claude API"],
     description:
-      "Give it any topic and it searches eleven kinds of source, keeps only what holds up, and answers your questions with a checked citation behind every claim.",
+      "Give it a topic and it searches 11 kinds of source, reads up to 120 texts, keeps what holds up, and answers your questions with every citation checked.",
     links: [
       { label: "source", href: "https://github.com/F0xhopper/Peritus" },
     ],
@@ -77,7 +77,7 @@ const localProjects: Project[] = [
     tagline: "Study companion for the Summa Theologica",
     stack: ["TypeScript", "Next.js", "Python", "FastAPI", "Pinecone", "OpenAI"],
     description:
-      "All 2,669 articles in English and Latin, with semantic search, notes, and an agent that reasons over the text alongside you and cites what it read.",
+      "All 512 questions and 2,669 articles in English and Latin, with semantic search, notes, and an agent that cites the passages it read.",
     links: [
       { label: "site", href: "https://lumen-five-tau.vercel.app" },
       { label: "source", href: "https://github.com/F0xhopper/Lumen" },
@@ -104,7 +104,7 @@ const localProjects: Project[] = [
     tagline: "Daily Latin reading tutor",
     stack: ["Rust", "Axum", "Next.js", "Supabase", "SQLite", "Claude API"],
     description:
-      "Built on the Vulgate New Testament. You read or translate a passage, it works out what you understood and what to show you next, and the words you missed come back in fresh sentences on a spaced schedule.",
+      "10,700 sentences from the Vulgate New Testament. You translate one, it works out what you understood, and the words you missed come back in fresh sentences on a spaced schedule.",
     links: [
       { label: "site", href: "https://lingua-mocha-nine.vercel.app" },
     ],
@@ -117,7 +117,7 @@ const localProjects: Project[] = [
     tagline: "MCP server for searching your own library",
     stack: ["Python", "MCP", "Postgres", "pgvector", "Claude API"],
     description:
-      "Add your PDFs and EPUBs, and your AI agent can search them by meaning and answer with citations down to the page.",
+      "Add your PDFs and EPUBs, and 15 tools let your AI agent search them by meaning and by exact wording, with citations down to the page.",
     links: [
       { label: "source", href: "https://github.com/F0xhopper/Cognita-MCP" },
     ],
@@ -130,7 +130,7 @@ const localProjects: Project[] = [
     tagline: "Turns arguments into interactive maps",
     stack: ["TypeScript", "React", "React Flow", "Hono", "Claude API"],
     description:
-      "Paste an essay, article or debate and watch it stream into a map of claims, premises, evidence and objections. Quotes the model can't locate in the source get flagged.",
+      "Paste an argument and watch it stream into a map of 10 kinds of statement, from premises to rebuttals. Quotes it can't find in the source get flagged.",
     links: [
       { label: "source", href: "https://github.com/F0xhopper/logica" },
     ],
@@ -170,7 +170,7 @@ const localProjects: Project[] = [
     tagline: "Terminal time machine for word origins",
     stack: ["Rust", "Ratatui", "Crossterm", "Clap"],
     description:
-      "Run it on a word and it draws the etymology as a tree, modern form on the left and ancient root on the right, that you walk back through time with Vim keys.",
+      "42 words so far, traced through 23 languages. Each opens as a tree, modern form on the left and ancient root on the right, that you walk with Vim keys.",
     links: [
       { label: "source", href: "https://github.com/F0xhopper/Origin" },
     ],
@@ -183,7 +183,7 @@ const localProjects: Project[] = [
     tagline: "Traditional Roman calendar for Obsidian",
     stack: ["TypeScript", "Obsidian API", "esbuild", "Vitest"],
     description:
-      "Puts the feast of the day from the 1962 Missal in your daily notes, with its rank, commemorations, fasting rules and Mass readings. Works offline.",
+      "Puts the feast of the day from the 1962 Missal in your daily notes, with its rank, fasting rules and Mass readings. Every day from 2020 to 2040, offline.",
     links: [
       { label: "source", href: "https://github.com/F0xhopper/Festa" },
     ],
