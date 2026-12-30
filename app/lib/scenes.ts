@@ -139,16 +139,17 @@ export function drawHourglass(t: number, since: number) {
   return lines.join("\n");
 }
 
-/* The cat: it blinks, flicks its tail and watches the pointer. */
+/* The cat: asleep, breathing. Poked, it wakes, looks round and nods off. */
 
-export const MEOW = 16;
-const WORDS = ["meow", "mrrp", "purr", "miau"];
+export const MEOW = 26;
+const WORDS = ["mrrp?", "meow.", "purr.", "miau."];
 
-const TAILS = [
-  ["   _", "  ( \\", "  ) )", " / /", "/ /", "-'"],
-  ["    _", "   / )", " ( (", "\\ \\", " ) )", "--'"],
-];
-const TAIL_AT = [11, 11, 12, 12, 12, 12];
+// Each z rises from the cat's head and fades out at the top.
+const SNORES = [
+  [2, 12, "z"],
+  [1, 14, "z"],
+  [0, 16, "Z"],
+] as const;
 
 export function drawCat(
   t: number,
@@ -157,19 +158,21 @@ export function drawCat(
   pokes: number
 ) {
   const lines = rows(cat);
-  const awake = since >= 0;
-  const blink = t % 47 > 44 || t % 141 === 41;
-  const eye = awake ? "^" : blink ? "-" : "o";
-  lines[3] = " (         )";
-  put(lines, 3, 4 + look, eye);
-  put(lines, 3, 8 + look, eye);
-  const swish = awake ? since % 6 < 3 : t % 50 > 30 && t % 50 < 42;
-  const tail = TAILS[swish ? 1 : 0];
-  tail.forEach((piece, i) => {
-    lines[6 + i] = lines[6 + i].slice(0, TAIL_AT[i]);
-    put(lines, 6 + i, TAIL_AT[i], piece);
-  });
-  if (awake) put(lines, 0, 11, WORDS[pokes % WORDS.length]);
+  if (since >= 0) {
+    // The eyes open, and in the last few ticks it blinks its way back to sleep.
+    const drowsy = since > MEOW - 8 && since % 4 < 2;
+    const eye = since < 1 || drowsy ? "-" : "o";
+    lines[5] = " (         )" + lines[5].slice(12);
+    put(lines, 5, 4 + look, eye);
+    put(lines, 5, 8 + look, eye);
+    if (since > 1 && since < 16) put(lines, 1, 11, WORDS[pokes % WORDS.length]);
+    return lines.join("\n");
+  }
+  if (Math.floor(t / 14) % 2) put(lines, 2, 18, '.-"""""""-.');
+  const snore = Math.floor(t / 8) % 5;
+  for (const [i, [row, col, z]] of SNORES.entries()) {
+    if (t === 0 || (snore >= i && snore < i + 3)) put(lines, row, col, z);
+  }
   return lines.join("\n");
 }
 

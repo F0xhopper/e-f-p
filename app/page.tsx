@@ -1,10 +1,5 @@
 import { Fragment } from "react";
-import {
-  Aqueduct,
-  HourglassAndCat,
-  Ship,
-  Sword,
-} from "./components/Ascii";
+import { Aqueduct, Cat, Hourglass, Ship, Sword } from "./components/Ascii";
 import Banner from "./components/Banner";
 import CommandLine from "./components/CommandLine";
 import VimKeys from "./components/VimKeys";
@@ -80,16 +75,11 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-// Drawings among the projects, by how many projects come before each. The WIDE ones
-// span the width of the page; those in SLOTS take the place of a project. Keep the
-// cells before each wide one even, so none leaves a gap in the two columns.
-const WIDE: Record<number, React.ReactNode> = {
-  5: <Sword />,
-  10: <Aqueduct />,
-};
+// Drawings that take the place of a project, by how many projects come before
+// each. The cat takes the last cell when the list would leave it empty.
 const SLOTS: Record<number, React.ReactNode> = {
   3: <Ship />,
-  7: <HourglassAndCat />,
+  7: <Hourglass />,
 };
 
 export default async function Home() {
@@ -107,6 +97,10 @@ export default async function Home() {
         </div>
       </header>
 
+      <div className="mt-12">
+        <Sword />
+      </div>
+
       <section aria-labelledby="work" className="mt-12">
         <h2 id="work" className="sr-only">
           Work
@@ -114,13 +108,21 @@ export default async function Home() {
         <ul id="projects" className="cols gap-y-12">
           {projects.map((p, i) => (
             <Fragment key={p.slug}>
-              {WIDE[i] && <li className="col-span-full">{WIDE[i]}</li>}
               {SLOTS[i] && <li>{SLOTS[i]}</li>}
               <ProjectCard p={p} />
             </Fragment>
           ))}
+          {(projects.length + Object.keys(SLOTS).length) % 2 === 1 && (
+            <li>
+              <Cat />
+            </li>
+          )}
         </ul>
       </section>
+
+      <div className="mt-12">
+        <Aqueduct />
+      </div>
       <VimKeys listId="projects" />
       <CommandLine listId="projects" />
     </main>

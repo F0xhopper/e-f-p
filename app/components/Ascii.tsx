@@ -81,16 +81,16 @@ export function Ship() {
   );
 }
 
-function Hourglass() {
+export function Hourglass() {
   const { ref, poke, t, since } = useScene("hourglass", HOURGLASS_CYCLE);
   return (
     <div ref={ref} onClick={poke} role="img" aria-label="An hourglass">
-      <pre className="ascii w-[17ch]">{drawHourglass(t, since)}</pre>
+      <pre className="ascii">{drawHourglass(t, since)}</pre>
     </div>
   );
 }
 
-function Cat() {
+export function Cat() {
   const { ref, poke, t, since, pokes } = useScene("cat", MEOW);
   const [look, setLook] = useState(0);
 
@@ -105,17 +105,8 @@ function Cat() {
   }, [ref]);
 
   return (
-    <div ref={ref} onClick={poke} role="img" aria-label="A cat">
-      <pre className="ascii w-[17ch]">{drawCat(t, since, look, pokes)}</pre>
-    </div>
-  );
-}
-
-export function HourglassAndCat() {
-  return (
-    <div className="pair">
-      <Hourglass />
-      <Cat />
+    <div ref={ref} onClick={poke} role="img" aria-label="A cat asleep">
+      <pre className="ascii">{drawCat(t, since, look, pokes)}</pre>
     </div>
   );
 }
