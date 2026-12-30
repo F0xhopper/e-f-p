@@ -1,5 +1,4 @@
-import Ascii from "./components/Ascii";
-import { cathedral } from "./lib/art";
+import { Cathedral } from "./components/Ascii";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -17,10 +16,7 @@ export default function NotFound() {
         <Link href="/">the home page</Link>.
       </p>
       <div className="mt-12">
-        <Ascii
-          art={cathedral}
-          label="A gothic cathedral"
-        />
+        <Cathedral />
       </div>
     </main>
   );

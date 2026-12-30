@@ -1,8 +1,13 @@
 import { Fragment } from "react";
-import Ascii, { Aqueduct, Ship, Sword } from "./components/Ascii";
+import {
+  Aqueduct,
+  HourglassAndCat,
+  Ship,
+  Sword,
+} from "./components/Ascii";
 import Banner from "./components/Banner";
+import CommandLine from "./components/CommandLine";
 import VimKeys from "./components/VimKeys";
-import { books, hourglassAndCat } from "./lib/art";
 import { profile } from "./lib/content";
 import { getProjects, type Project } from "./lib/projects";
 
@@ -84,7 +89,7 @@ const WIDE: Record<number, React.ReactNode> = {
 };
 const SLOTS: Record<number, React.ReactNode> = {
   3: <Ship />,
-  7: <Ascii art={hourglassAndCat} label="An hourglass and a cat" />,
+  7: <HourglassAndCat />,
 };
 
 export default async function Home() {
@@ -114,18 +119,10 @@ export default async function Home() {
               <ProjectCard p={p} />
             </Fragment>
           ))}
-          {/* Fills the empty cell that an odd number of cells leaves. */}
-          {(projects.length + Object.keys(SLOTS).length) % 2 === 1 && (
-            <li>
-              <Ascii
-                art={books}
-                label="A candle and a skull on a stack of old books"
-              />
-            </li>
-          )}
         </ul>
       </section>
       <VimKeys listId="projects" />
+      <CommandLine listId="projects" />
     </main>
   );
 }

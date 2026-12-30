@@ -10,6 +10,7 @@ export default function VimKeys({ listId }: { listId: string }) {
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLInputElement) return;
       const list = document.getElementById(listId);
       if (!list) return;
       const links = [...list.querySelectorAll<HTMLElement>("h3 a")];
