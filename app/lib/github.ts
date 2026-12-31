@@ -115,10 +115,19 @@ function toProject(repo: Repo, m: Record<string, unknown>): Project {
 export async function getGithubProjects(
   skip: Set<string>
 ): Promise<Project[]> {
-  const repos = (await listRepos()).filter(
-    (repo) => !skip.has(repo.name.toLowerCase())
-  );
-  return Promise.all(
-    repos.map(async (repo) => toProject(repo, await readManifest(repo.name)))
-  );
+  try {
+    const repos = (await listRepos()).filter(
+      (repo) => !skip.has(repo.name.toLowerCase())
+    );
+    return await Promise.all(
+      repos.map(async (repo) => toProject(repo, await readManifest(repo.name)))
+    );
+  } catch (error) {
+    // On the live site an error keeps the last good page. A build has none, and
+    // GitHub often rate limits the address it shares, so it goes on without
+    // these projects until the page is next revalidated.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
+    console.warn("Building without the projects from GitHub:", error);
+    return [];
+  }
 }
