@@ -7,7 +7,7 @@ const DRAWINGS: Record<string, string> = {
   cat: "cat",
   sail: "ship",
   sword: "sword",
-  flip: "hourglass",
+  flip: "altum",
   gate: "castle",
 };
 

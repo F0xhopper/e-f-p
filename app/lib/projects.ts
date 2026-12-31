@@ -2,6 +2,14 @@ import { getGithubProjects } from "./github.ts";
 
 export type ProjectLink = { label: string; href: string };
 
+// In the order they appear on the page.
+export const groups = [
+  "Agents & Search",
+  "Products",
+  "Latin & Faith",
+  "Tools",
+] as const;
+
 export type Project = {
   slug: string;
   title: string;
@@ -11,6 +19,8 @@ export type Project = {
   description?: string;
   links: ProjectLink[];
   order?: number;
+  // Tools if left out.
+  group?: (typeof groups)[number];
   updatedAt?: string;
 };
 
@@ -18,36 +28,11 @@ export type Project = {
 // listed is added from its own details, see ./github.ts.
 const localProjects: Project[] = [
   {
-    slug: "studio-apply",
-    title: "Studio Apply",
-    year: "2025",
-    order: 10,
-    tagline: "Studio and client portal for creative agencies",
-    stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
-    description:
-      "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
-    links: [
-      { label: "site", href: "https://studioapply.com" },
-    ],
-  },
-  {
-    slug: "importo",
-    title: "Importo",
-    year: "2025",
-    order: 20,
-    tagline: "Shopify app that turns files into products",
-    stack: ["TypeScript", "Remix", "Shopify API", "OpenAI", "Mistral OCR", "BullMQ"],
-    description:
-      "Drop in a PDF catalog, a spreadsheet or up to 25 photos and get ready-to-sell products, with titles, prices, variants and stock filled in. Live on the Shopify App Store.",
-    links: [
-      { label: "site", href: "https://apps.shopify.com/importo" },
-    ],
-  },
-  {
     slug: "peritus",
     title: "Peritus",
     year: "2026",
-    order: 30,
+    order: 10,
+    group: "Agents & Search",
     tagline: "Research agent that builds a vetted library",
     stack: ["Python", "FastAPI", "Postgres", "pgvector", "Rust", "Claude API"],
     description:
@@ -57,63 +42,11 @@ const localProjects: Project[] = [
     ],
   },
   {
-    slug: "acta",
-    title: "Acta",
-    year: "2026",
-    order: 40,
-    tagline: "Web studio that runs itself",
-    stack: ["TypeScript", "Claude Code", "Next.js", "Playwright", "Hono", "Vercel"],
-    description:
-      "It finds local businesses whose website is missing or poor, builds each one a finished site before any contact, and emails the owner the live link. The operator only approves sites and answers replies.",
-    links: [
-      { label: "site", href: "https://actastudio.co.uk" },
-    ],
-  },
-  {
-    slug: "lumen",
-    title: "Lumen",
-    year: "2026",
-    order: 50,
-    tagline: "Study companion for the Summa Theologica",
-    stack: ["TypeScript", "Next.js", "Python", "FastAPI", "Pinecone", "OpenAI"],
-    description:
-      "All 512 questions and 2,669 articles in English and Latin, with semantic search, notes, and an agent that cites the passages it read.",
-    links: [
-      { label: "site", href: "https://lumen-five-tau.vercel.app" },
-      { label: "source", href: "https://github.com/F0xhopper/Lumen" },
-    ],
-  },
-  {
-    slug: "aiserve247",
-    title: "AIServe247",
-    year: "2024",
-    order: 60,
-    tagline: "Customer support chatbot with a built-in CRM",
-    stack: ["C#", "Next.js", "MongoDB", "Azure", "OpenAI"],
-    description:
-      "Automated responses to routine enquiries, with customer records and conversation history in one place.",
-    links: [
-      { label: "site", href: "https://aiserve247.com" },
-    ],
-  },
-  {
-    slug: "lingua",
-    title: "Lingua",
-    year: "2026",
-    order: 70,
-    tagline: "Daily Latin reading tutor",
-    stack: ["Rust", "Axum", "Next.js", "Supabase", "SQLite", "Claude API"],
-    description:
-      "10,700 sentences from the Vulgate New Testament. You translate one, it works out what you understood, and the words you missed come back in fresh sentences on a spaced schedule.",
-    links: [
-      { label: "site", href: "https://lingua-mocha-nine.vercel.app" },
-    ],
-  },
-  {
     slug: "cognita-mcp",
     title: "Cognita",
     year: "2026",
-    order: 80,
+    order: 20,
+    group: "Agents & Search",
     tagline: "MCP server for searching your own library",
     stack: ["Python", "MCP", "Postgres", "pgvector", "Claude API"],
     description:
@@ -126,7 +59,8 @@ const localProjects: Project[] = [
     slug: "logica",
     title: "Logica",
     year: "2026",
-    order: 90,
+    order: 30,
+    group: "Agents & Search",
     tagline: "Turns arguments into interactive maps",
     stack: ["TypeScript", "React", "React Flow", "Hono", "Claude API"],
     description:
@@ -136,24 +70,125 @@ const localProjects: Project[] = [
     ],
   },
   {
+    slug: "studio-apply",
+    title: "Studio Apply",
+    year: "2025",
+    order: 40,
+    group: "Products",
+    tagline: "Studio and client portal for creative agencies",
+    stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
+    description:
+      "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
+    links: [
+      { label: "site", href: "https://studioapply.com" },
+    ],
+  },
+  {
+    slug: "importo",
+    title: "Importo",
+    year: "2025",
+    order: 50,
+    group: "Products",
+    tagline: "Shopify app that turns files into products",
+    stack: ["TypeScript", "Remix", "Shopify API", "OpenAI", "Mistral OCR", "BullMQ"],
+    description:
+      "Drop in a PDF catalog, a spreadsheet or up to 25 photos and get ready-to-sell products, with titles, prices, variants and stock filled in. Over 300 installs on the Shopify App Store.",
+    links: [
+      { label: "site", href: "https://apps.shopify.com/importo" },
+    ],
+  },
+  {
+    slug: "acta",
+    title: "Acta",
+    year: "2026",
+    order: 60,
+    group: "Products",
+    tagline: "Web studio that runs itself",
+    stack: ["TypeScript", "Claude Code", "Next.js", "Playwright", "Hono", "Vercel"],
+    description:
+      "It has checked over 5,500 local businesses. The ones it picks get a finished website before anyone contacts them. I only approve the sites and answer replies.",
+    links: [
+      { label: "site", href: "https://actastudio.co.uk" },
+    ],
+  },
+  {
+    slug: "aiserve247",
+    title: "AIServe247",
+    year: "2024",
+    order: 70,
+    group: "Products",
+    tagline: "Customer support chatbot with a built-in CRM",
+    stack: ["C#", "Next.js", "MongoDB", "Azure", "OpenAI"],
+    description:
+      "Automated responses to routine enquiries, with customer records and conversation history in one place.",
+    links: [
+      { label: "site", href: "https://aiserve247.com" },
+    ],
+  },
+  {
+    slug: "lumen",
+    title: "Lumen",
+    year: "2026",
+    order: 80,
+    group: "Latin & Faith",
+    tagline: "Study companion for the Summa Theologica",
+    stack: ["TypeScript", "Next.js", "Python", "FastAPI", "Pinecone", "OpenAI"],
+    description:
+      "All 512 questions and 2,669 articles in English and Latin, with semantic search, notes, and an agent that cites the passages it read.",
+    links: [
+      { label: "site", href: "https://lumen-five-tau.vercel.app" },
+      { label: "source", href: "https://github.com/F0xhopper/Lumen" },
+    ],
+  },
+  {
+    slug: "lingua",
+    title: "Lingua",
+    year: "2026",
+    order: 90,
+    group: "Latin & Faith",
+    tagline: "Daily Latin reading tutor",
+    stack: ["Rust", "Axum", "Next.js", "Supabase", "SQLite", "Claude API"],
+    description:
+      "10,700 sentences from the Vulgate New Testament. You translate one, it works out what you understood, and the words you missed come back in fresh sentences on a spaced schedule.",
+    links: [
+      { label: "site", href: "https://lingua-mocha-nine.vercel.app" },
+    ],
+  },
+  {
     slug: "servite",
     title: "Servite",
     year: "2026",
     order: 100,
+    group: "Latin & Faith",
     tagline: "Website for a lay Catholic fraternity",
     stack: ["TypeScript", "Next.js", "Tailwind", "Resend"],
     description:
-      "The story, saints and feast days of the Secular Order of the Servants of Mary, with a contact form that falls back to the visitor's own mail client so nothing is lost.",
+      "The story, saints and 38 feast days of the Secular Order of the Servants of Mary, with a contact form that falls back to the visitor's own mail client so nothing is lost.",
     links: [
       { label: "site", href: "https://servite-snowy.vercel.app" },
       { label: "source", href: "https://github.com/F0xhopper/Servite" },
     ],
   },
   {
+    slug: "festa",
+    title: "Festa",
+    year: "2026",
+    order: 110,
+    group: "Latin & Faith",
+    tagline: "Traditional Roman calendar for Obsidian",
+    stack: ["TypeScript", "Obsidian API", "esbuild", "Vitest"],
+    description:
+      "Puts the feast of the day from the 1962 Missal in your daily notes, with its rank, fasting rules and Mass readings. Every day from 2020 to 2040, offline.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Festa" },
+    ],
+  },
+  {
     slug: "altum",
     title: "Altum",
     year: "2026",
-    order: 110,
+    order: 120,
+    group: "Tools",
     tagline: "Deep work timer for the terminal",
     stack: ["Go", "Bubble Tea", "SQLite"],
     description:
@@ -166,26 +201,14 @@ const localProjects: Project[] = [
     slug: "origin",
     title: "Origin",
     year: "2026",
-    order: 120,
+    order: 130,
+    group: "Tools",
     tagline: "Terminal time machine for word origins",
     stack: ["Rust", "Ratatui", "Crossterm", "Clap"],
     description:
       "42 words so far, traced through 23 languages. Each opens as a tree, modern form on the left and ancient root on the right, that you walk with Vim keys.",
     links: [
       { label: "source", href: "https://github.com/F0xhopper/Origin" },
-    ],
-  },
-  {
-    slug: "festa",
-    title: "Festa",
-    year: "2026",
-    order: 130,
-    tagline: "Traditional Roman calendar for Obsidian",
-    stack: ["TypeScript", "Obsidian API", "esbuild", "Vitest"],
-    description:
-      "Puts the feast of the day from the 1962 Missal in your daily notes, with its rank, fasting rules and Mass readings. Every day from 2020 to 2040, offline.",
-    links: [
-      { label: "source", href: "https://github.com/F0xhopper/Festa" },
     ],
   },
 ];

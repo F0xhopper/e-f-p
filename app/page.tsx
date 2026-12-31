@@ -1,10 +1,11 @@
-import { Fragment } from "react";
-import { Aqueduct, Cat, Hourglass, Ship, Sword } from "./components/Ascii";
+import { Aqueduct, Cat, Ship, Sword } from "./components/Ascii";
 import Banner from "./components/Banner";
 import CommandLine from "./components/CommandLine";
+import Mark from "./components/Mark";
 import VimKeys from "./components/VimKeys";
 import { profile } from "./lib/content";
-import { getProjects, type Project } from "./lib/projects";
+import { hasMark } from "./lib/marks";
+import { getProjects, groups, type Project } from "./lib/projects";
 
 // Project data comes from GitHub; re-read it at most once an hour.
 export const revalidate = 3600;
@@ -54,14 +55,21 @@ function TitleRow({ p }: { p: Project }) {
   );
 }
 
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p, turn }: { p: Project; turn: number }) {
   return (
-    <li className="scroll-my-6">
-      <TitleRow p={p} />
+    <li className="project scroll-my-6">
+      {hasMark(p.slug) ? (
+        <Mark slug={p.slug} turn={turn} />
+      ) : (
+        <div className="mark" />
+      )}
       <div>
+        <TitleRow p={p} />
         <p className="[overflow-wrap:anywhere]">{p.tagline}</p>
+      </div>
+      <div className="details">
         {p.description && (
-          <p className="mt-6 text-fg-mid [overflow-wrap:anywhere]">
+          <p className="text-fg-mid [overflow-wrap:anywhere]">
             {p.description}
           </p>
         )}
@@ -75,15 +83,14 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-// Drawings that take the place of a project, by how many projects come before
-// each. The cat takes the last cell when the list would leave it empty.
-const SLOTS: Record<number, React.ReactNode> = {
-  3: <Ship />,
-  7: <Hourglass />,
-};
-
 export default async function Home() {
-  const projects = await getProjects();
+  const all = await getProjects();
+  const sections = groups.map((name) => ({
+    name,
+    projects: all.filter((p) => (p.group ?? "Tools") === name),
+  }));
+  // Down the page, so that neighbouring drawings take turns.
+  const order = sections.flatMap((s) => s.projects);
   return (
     <main className="term mx-auto max-w-[124ch] px-[2ch] py-12 text-fg">
       <header className="cols gap-y-6">
@@ -101,26 +108,29 @@ export default async function Home() {
         <Sword />
       </div>
 
-      <section aria-labelledby="work" className="mt-12">
-        <h2 id="work" className="sr-only">
-          Work
-        </h2>
-        <ul id="projects" className="cols gap-y-12">
-          {projects.map((p, i) => (
-            <Fragment key={p.slug}>
-              {SLOTS[i] && <li>{SLOTS[i]}</li>}
-              <ProjectCard p={p} />
-            </Fragment>
-          ))}
-          {(projects.length + Object.keys(SLOTS).length) % 2 === 1 && (
-            <li>
-              <Cat />
-            </li>
-          )}
-        </ul>
-      </section>
+      <div id="projects">
+        {sections.map(({ name, projects }, i) => (
+          <section key={name} className="mt-18">
+            <h2 className="chapter">{name}</h2>
+            <ul className="cols mt-12 gap-y-12">
+              {projects.map((p) => (
+                <ProjectCard key={p.slug} p={p} turn={order.indexOf(p)} />
+              ))}
+              {/* The ship takes the first group's last cell, if it is empty. */}
+              {i === 0 && projects.length % 2 === 1 && (
+                <li>
+                  <Ship />
+                </li>
+              )}
+            </ul>
+          </section>
+        ))}
+      </div>
 
-      <div className="mt-12">
+      <div className="mt-18">
+        <div className="perch">
+          <Cat />
+        </div>
         <Aqueduct />
       </div>
       <VimKeys listId="projects" />

@@ -158,6 +158,56 @@ samp {
   background: var(--bg);
 }
 
+/* A group's name, in capitals a space apart. */
+.chapter {
+  text-transform: uppercase;
+  letter-spacing: 1ch;
+}
+
+/* A project: its small drawing beside the text. On a phone the details go below
+   both. */
+.project {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr);
+  column-gap: 2ch;
+}
+.details {
+  grid-column: 1 / -1;
+  margin-top: var(--line);
+}
+@media (width >= 40rem) {
+  .mark {
+    grid-row: 1 / 3;
+  }
+  .project {
+    grid-template-rows: auto 1fr;
+  }
+  .details {
+    grid-column: 2;
+  }
+}
+
+.mark {
+  color: var(--fg-mid);
+}
+.project:is(:hover, :focus-within) .mark {
+  color: var(--fg);
+}
+
+/* The cat sits on the aqueduct, whose first four lines are empty but for the
+   castle. A phone has no room beside the castle, so there it sits above. */
+.perch {
+  position: relative;
+  z-index: 1;
+  width: 17ch;
+}
+@media (width >= 40rem) {
+  .perch {
+    margin-left: 12ch;
+    margin-bottom: calc(var(--line) * -4);
+  }
+}
+
 /* Vim's last line, which only shows once someone types a colon. */
 .cmdline {
   position: fixed;

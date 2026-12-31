@@ -1,4 +1,4 @@
-import { bay, castle, cat, cathedral, hourglass, sea, ship } from "./art";
+import { bay, castle, cat, cathedral, sea, ship } from "./art";
 
 // Each function draws one frame of a drawing. `t` counts ticks; `since` counts
 // ticks from when the drawing was last poked, or is -1 when it is at rest.
@@ -86,57 +86,6 @@ export function drawMotto(motto: string, english: string, since: number) {
   return (
     english.slice(0, done) + motto.padEnd(width).slice(done, width)
   ).trimEnd();
-}
-
-/* The hourglass: twelve grains fall, then it turns over. */
-
-const GRAINS = 12;
-const FALL = 9;
-const TURN = 8;
-export const HOURGLASS_CYCLE = GRAINS * FALL + TURN;
-
-const onItsSide = [
-  "",
-  "",
-  ".=.           .=.",
-  "| |'.       .'| |",
-  "| |:::.   .   | |",
-  "| |::::'.'    | |",
-  "| |::::.'.    | |",
-  "| |:::'   '   | |",
-  "| |.'       '.| |",
-  "'='           '='",
-  "",
-  "",
-];
-
-// Columns of a row's sand, from the middle outwards.
-const spread = (n: number) =>
-  Array.from({ length: n }, (_, i) =>
-    i % 2 ? 8 - (i + 1) / 2 : 8 + i / 2
-  );
-const TOP = [...spread(7).map((c) => [3, c]), ...spread(5).map((c) => [4, c])];
-const BOTTOM = [
-  ...spread(7).map((c) => [9, c]),
-  ...spread(5).map((c) => [8, c]),
-];
-
-export function drawHourglass(t: number, since: number) {
-  // It starts part-way through, so the still frame has sand in both halves.
-  const tick =
-    since >= 0 ? since : (t + TURN + 4 * FALL) % HOURGLASS_CYCLE;
-  if (tick < TURN) return onItsSide.join("\n");
-  const fallen = Math.min(GRAINS, Math.floor((tick - TURN) / FALL));
-  const lines = rows(hourglass);
-  for (const [r, c] of TOP.slice(0, fallen)) put(lines, r, c, " ");
-  BOTTOM.forEach(([r, c], i) => put(lines, r, c, i < fallen ? ":" : " "));
-  put(lines, 9, 4, " ");
-  put(lines, 9, 12, " ");
-  for (let r = 5; r < 9; r++) {
-    if (r === 8 && fallen > 7) continue;
-    put(lines, r, 8, (t + r) % 2 ? ":" : ".");
-  }
-  return lines.join("\n");
 }
 
 /* The cat: it blinks, flicks its tail and watches the pointer. */

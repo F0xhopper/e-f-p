@@ -6,7 +6,6 @@ import {
   BELLS,
   GATE,
   GLINT,
-  HOURGLASS_CYCLE,
   MEOW,
   SAIL,
   drawAqueduct,
@@ -14,7 +13,6 @@ import {
   drawCastle,
   drawCat,
   drawCathedral,
-  drawHourglass,
   drawMotto,
   drawSea,
   drawShip,
@@ -77,15 +75,6 @@ export function Ship() {
       >
         {text}
       </pre>
-    </div>
-  );
-}
-
-export function Hourglass() {
-  const { ref, poke, t, since } = useScene("hourglass", HOURGLASS_CYCLE);
-  return (
-    <div ref={ref} onClick={poke} role="img" aria-label="An hourglass">
-      <pre className="ascii">{drawHourglass(t, since)}</pre>
     </div>
   );
 }
