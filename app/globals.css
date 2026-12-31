@@ -138,6 +138,13 @@ samp {
   overflow: hidden;
   width: round(down, 100%, 12ch);
 }
+/* Where four bays would fit, the castle would stand on half the inscription,
+   so there are three, as on a phone. */
+@media (29.25rem <= width < 37rem) {
+  .aqueduct {
+    width: 36ch;
+  }
+}
 
 .voyage {
   width: round(down, 100%, 1ch);
@@ -221,17 +228,25 @@ samp {
 }
 
 /* The cat sits on the aqueduct, whose first four lines are empty but for the
-   castle. A phone has no room beside the castle, so there it sits above. */
+   castle, and hides the rider as he passes behind. A phone has one bay clear of
+   the castle, so there the cat sits on that, a column to the left so that its
+   tail hangs in the sky over the low tower. */
 .perch {
   position: relative;
   z-index: 1;
   width: 17ch;
+  margin-bottom: calc(var(--line) * -4);
+}
+.perch .ascii {
+  margin-left: -1ch;
 }
 @media (width >= 40rem) {
   .perch {
     margin-left: 12ch;
     background: var(--bg);
-    margin-bottom: calc(var(--line) * -4);
+  }
+  .perch .ascii {
+    margin-left: 0;
   }
 }
 

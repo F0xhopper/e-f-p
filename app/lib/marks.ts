@@ -51,71 +51,79 @@ const lens: Draw = (step) => {
   return lines;
 };
 
-// The last book slides up out of the shelf and back.
+// One book is pulled up out of the row and slides back. Another leans on the
+// last of them.
 const BOOKS = [
   art(String.raw`
 .--.
 |==|
 |  |
 |  |
-|  |
 |()|
 |  |
 |  |
+|  |
+|  |
 |==|
+|  |
+|  |
 |__|
 `),
   art(String.raw`
 .-.
-|#|
-|#|
+|~|
+|~|
 | |
 | |
 | |
-|#|
+| |
+| |
+|~|
 |_|
 `),
   art(String.raw`
-.---.
-|===|
-|   |
-| + |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|===|
-|   |
-|___|
-`),
-  art(String.raw`
-.--.
-|  |
-|~~|
-|~~|
-|  |
-|  |
-|  |
-|__|
+.-.
+| |
+|=|
+| |
+| |
+| |
+| |
+| |
+|=|
+| |
+| |
+|_|
 `),
 ];
+// The one that is pulled, counting from the left.
+const PULLED = 1;
+const LEANING = art(String.raw`
+__
+\-\
+ \ \
+  \ \
+   \ \
+    \-\
+     \_\
+`);
 const shelf: Draw = (step) => {
-  const up = step < 0 ? 0 : [0, 1, 3, 4, 4, 3, 1][Math.min(step >> 2, 6)];
+  const up = step < 0 ? 0 : Math.min(step >> 1, 3, (SHOW - 1 - step) >> 1);
   const lines = Array<string>(ROWS).fill("");
-  let col = 1;
+  let col = 0;
   BOOKS.forEach((book, i) => {
-    const top = 13 - book.length - (i === BOOKS.length - 1 ? up : 0);
+    const top = 13 - book.length - (i === PULLED ? up : 0);
     book.forEach((row, r) => put(lines, top + r, col, row));
     col += book[0].length;
   });
+  LEANING.forEach((row, r) => put(lines, 6 + r, col, row));
   lines[13] = "==================";
   lines[14] = "  \\|          |/";
   return lines;
 };
 
-// The claim comes first, then what supports it and what stands against it.
+// The claim comes first, then what supports it, what stands against it, and
+// last the answer to that.
 const ARGUMENT = art(String.raw`
   .-----------.
   | == ====   |
@@ -124,24 +132,34 @@ const ARGUMENT = art(String.raw`
         |
   .-----+-----.
   |     |     |
-.-+--..-+--..-+--.
-|=== ||====||== =|
-|== =||==  ||=== |
-|  + ||  + ||  - |
-'----''----''----'
+.-+-. .-+-. .-+-.
+|== | |===| |== |
+| + | | + | | - |
+'---' '---' '-+-'
+              |
+            .-+-.
+            | - |
+            '---'
 `);
 const argument: Draw = (step) => {
   const lines = [...ARGUMENT];
   if (step < 0) return lines;
-  if (step >= 21) put(lines, 2, 12, "!");
-  const shown = [6, 11, 16].filter((at) => step >= at).length;
+  if (step >= 22) put(lines, 2, 12, "!");
+  const shown = [5, 9, 13].filter((at) => step >= at).length;
   for (let i = shown; i < 3; i++) {
-    for (let row = 7; row < 12; row++) put(lines, row, i * 6, "      ");
+    for (let row = 7; row < 11; row++) put(lines, row, i * 6, "     ");
     put(lines, 6, 2 + i * 6, " ");
   }
-  if (shown === 0) lines[4] = lines[5] = "";
+  if (shown === 0) {
+    lines[4] = lines[5] = "";
+    put(lines, 3, 8, "-");
+  }
   if (shown === 1) lines[5] = "  .-----'";
   if (shown === 2) lines[5] = "  .-----+";
+  if (step < 17) {
+    for (let row = 11; row < ROWS; row++) lines[row] = "";
+    if (shown === 3) put(lines, 10, 14, "-");
+  }
   return lines;
 };
 
@@ -180,34 +198,40 @@ const easel: Draw = (step) => {
   return lines;
 };
 
-// A page drops into the box and comes out as something with a price.
+// A page drops into the open box, and a price tag comes up on its side.
 const BOX = art(String.raw`
 
 
 
- .__          __.
- |\_'========'_/|
- | \__________/ |
- |              |
- |              |
- |              |
- |              |
- |              |
- '--------------'
+\                /
+ \              /
+  \____________/
+   |          |
+   |          |
+   |          |
+   |          |
+   |          |
+   |__________|
 `);
 const PAGE = [".------.", "| .--. |", "| |/\\| |", "| '--' |", "| ==== |", "| ===  |"];
 const TAG = [" .---.", "/o $ |", "\\ == |", " '---'"];
+// The row of the box's rim. What the page has below it is inside.
+const RIM = 5;
 const box: Draw = (step) => {
   const lines = [...BOX];
   const top =
     step < 0 ? 0 : step < 12 ? step >> 1 : step < 20 ? 6 : 26 - step;
   PAGE.forEach((row, i) => {
-    if (top + i < 5) put(lines, top + i, 5, row);
+    if (top + i < RIM) put(lines, top + i, 5, row);
   });
+  if (top < RIM) {
+    put(lines, RIM, 5, "|");
+    put(lines, RIM, 12, "|");
+  }
   if (step < 0 || step >= 14) TAG.forEach((row, i) => put(lines, 7 + i, 6, row));
   if (step >= 14 && step < 20) {
-    put(lines, 8, 3, "-");
-    put(lines, 8, 14, "-");
+    put(lines, 8, 1, "-");
+    put(lines, 8, 16, "-");
   }
   return lines;
 };
@@ -269,14 +293,14 @@ const chat: Draw = (step) => {
 const RAYS = [
   ["", "", "", "", "        .", "       ' '"],
   ["", "", "", "      \\ | /", "     -  *  -", "       ' '"],
-  ["", "        |", "    '.  |  .'", "      .-\"-.", "  --- ( * ) ---", "      '- -'"],
+  ["", "        |", "    '.  |  .'", "      .-\"-.", "  --- ( * ) ---", "      '-.-'"],
   [
     "        |",
     "   \\    |    /",
     "    '.  |  .'",
     "      .-\"-.",
     "----- ( * ) -----",
-    "    . '- -' .",
+    "      '-.-'",
   ],
 ];
 const BOOK = art(String.raw`

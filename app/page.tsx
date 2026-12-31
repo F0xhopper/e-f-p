@@ -11,23 +11,39 @@ import { getSections, type Project } from "./lib/projects";
 // Project data comes from GitHub; re-read it at most once an hour.
 export const revalidate = 3600;
 
+// Where a small phone has no room for an address, it breaks after the @.
+function breakable(text: string) {
+  const [name, host] = text.split("@");
+  return host ? (
+    <>
+      {name}@<wbr />
+      {host}
+    </>
+  ) : (
+    text
+  );
+}
+
+// A link too long for its line carries on under itself, not under its label.
 function ContactLinks() {
   const pad = Math.max(...profile.links.map((l) => l.label.length)) + 2;
   return (
     <ul>
       {profile.links.map((l) => (
-        <li key={l.href}>
-          <span className="whitespace-pre text-fg-dim">
+        <li key={l.href} className="flex">
+          <span className="shrink-0 whitespace-pre text-fg-dim">
             {l.label.padEnd(pad)}
           </span>
-          <a
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="[overflow-wrap:anywhere]"
-          >
-            {l.text}
-          </a>
+          <span className="min-w-0">
+            <a
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="[overflow-wrap:anywhere]"
+            >
+              {breakable(l.text)}
+            </a>
+          </span>
         </li>
       ))}
     </ul>
@@ -70,12 +86,12 @@ function ProjectCard({ p }: { p: Project }) {
       </div>
       <div className="details">
         {p.description && (
-          <p className="text-fg-mid [overflow-wrap:anywhere]">
+          <p className="text-pretty text-fg-mid [overflow-wrap:anywhere]">
             {p.description}
           </p>
         )}
         {p.stack.length > 0 && (
-          <p className="mt-6 text-fg-dim [overflow-wrap:anywhere]">
+          <p className="mt-6 text-pretty text-fg-dim [overflow-wrap:anywhere]">
             {p.stack.map((name, i) => (
               <Fragment key={name}>
                 {i > 0 && " "}
