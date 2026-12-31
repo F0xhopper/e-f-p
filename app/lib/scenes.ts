@@ -5,6 +5,7 @@ import {
   cathedral,
   hilt,
   motto,
+  rider,
   sea,
   ship,
   tip,
@@ -171,6 +172,30 @@ export function drawCastle(t: number, since: number) {
     put(lines, row, 9, KNIGHT[2 - i] ?? "     ");
   }
   return lines.join("\n");
+}
+
+/* The rider: now and then a knight crosses the aqueduct to the castle, where the
+   gate opens for him. */
+
+const RIDE_EVERY = 600;
+const SETS_OFF = 50;
+// From beyond the left edge at the page's widest to out of sight behind the keep.
+const ROAD = 112;
+
+// How far he is from the right, in characters, or null when he is not out.
+export function drawRider(t: number) {
+  const at = (t % RIDE_EVERY) - SETS_OFF;
+  if (at < 0 || at > ROAD) return null;
+  const lines = rows(rider);
+  put(lines, 0, 5, flag(t));
+  if (Math.floor(at / 2) % 2) lines[5] = "  |/'----\\|";
+  return { text: lines.join("\n"), right: 1 + ROAD - at };
+}
+
+// Ticks since he reached the castle, as the gate counts them, or -1.
+export function sinceArrival(t: number) {
+  const at = (t % RIDE_EVERY) - SETS_OFF - ROAD;
+  return at >= 0 && at < GATE ? at : -1;
 }
 
 /* The cathedral: the rose window glimmers and birds cross between the spires. */

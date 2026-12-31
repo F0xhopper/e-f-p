@@ -151,11 +151,25 @@ samp {
   left: round(down, (100% - 29ch) * 0.7, 1ch);
   background: var(--bg);
 }
+/* It hides what is behind it, but for the sky over its left tower, its first six
+   columns and rows, where the rider passes. */
 .castle {
   position: absolute;
   right: 0;
   bottom: 0;
-  background: var(--bg);
+  background:
+    linear-gradient(var(--bg) 0 0) right / calc(100% - 6ch) 100% no-repeat,
+    linear-gradient(var(--bg) 0 0) bottom / 100% 60% no-repeat;
+}
+.rider {
+  position: absolute;
+  top: 0;
+  width: 17ch;
+}
+@media (width < 40rem) {
+  .rider {
+    display: none;
+  }
 }
 
 /* The top and bottom lines of a manual page. A phone only fits the two ends. */
@@ -203,8 +217,15 @@ samp {
   }
 }
 
+/* Finer type than the page's, five rows to every two lines. */
 .mark {
-  color: var(--fg-mid);
+  color: color-mix(in srgb, var(--fg), var(--fg-mid));
+}
+.mark .ascii {
+  font-size: 0.6em;
+  line-height: calc(var(--line) * 2 / 5);
+  /* Not left to the rows, whose height the browser rounds. */
+  height: calc(var(--line) * 6);
 }
 .project:is(:hover, :focus-within) .mark {
   color: var(--fg);
@@ -220,6 +241,7 @@ samp {
 @media (width >= 40rem) {
   .perch {
     margin-left: 12ch;
+    background: var(--bg);
     margin-bottom: calc(var(--line) * -4);
   }
 }

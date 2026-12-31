@@ -14,8 +14,10 @@ import {
   drawCat,
   drawCathedral,
   drawMotto,
+  drawRider,
   drawSea,
   drawShip,
+  sinceArrival,
 } from "../lib/scenes";
 import { useScene } from "./useScene";
 
@@ -43,6 +45,7 @@ export function Sword() {
 
 export function Aqueduct() {
   const { ref, poke, t, since } = useScene("castle", GATE);
+  const rider = drawRider(t);
   return (
     <div
       ref={ref}
@@ -52,7 +55,14 @@ export function Aqueduct() {
       className="aqueduct"
     >
       <pre className="ascii">{drawAqueduct(t)}</pre>
-      <pre className="ascii castle">{drawCastle(t, since)}</pre>
+      {rider && (
+        <pre className="ascii rider" style={{ right: `${rider.right}ch` }}>
+          {rider.text}
+        </pre>
+      )}
+      <pre className="ascii castle">
+        {drawCastle(t, since < 0 ? sinceArrival(t) : since)}
+      </pre>
     </div>
   );
 }

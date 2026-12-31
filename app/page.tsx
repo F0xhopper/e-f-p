@@ -91,7 +91,7 @@ function ProjectCard({ p, turn }: { p: Project; turn: number }) {
                 {i > 0 && " "}
                 <span className="whitespace-nowrap">
                   {name}
-                  {i < p.stack.length - 1 && " ·"}
+                  {i < p.stack.length - 1 && ","}
                 </span>
               </Fragment>
             ))}

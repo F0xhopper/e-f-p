@@ -1,6 +1,6 @@
 import { BANNER } from "./banner";
 import { manual, profile } from "./content";
-import { drawMark, hasMark } from "./marks";
+import { MARK_WIDTH, drawMark, hasMark } from "./marks";
 import type { Project, Section } from "./projects";
 import { drawAqueduct, drawCastle, drawSword } from "./scenes";
 
@@ -8,7 +8,7 @@ import { drawAqueduct, drawCastle, drawSword } from "./scenes";
 // columns.
 
 const WIDTH = 78;
-const MARK = 13;
+const MARK = MARK_WIDTH + 2;
 
 function wrap(text: string, width: number) {
   const lines = [""];

@@ -75,7 +75,7 @@ const localProjects: Project[] = [
     year: "2025",
     order: 40,
     group: "Products",
-    tagline: "Studio and client portal for creative agencies",
+    tagline: "Client portal for creative studios",
     stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
     description:
       "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
