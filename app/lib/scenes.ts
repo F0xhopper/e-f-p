@@ -102,13 +102,20 @@ export function drawSword(width: number) {
     .join("\n");
 }
 
-// The motto turns into English a letter at a time, and back.
-export function drawMotto(motto: string, english: string, since: number) {
+// Poked, the motto turns into another a letter at a time, and back.
+const MOTTOES = [
+  "+ ORA ET LABORA +",
+  "+ VERITAS VINCIT +",
+  "+ SOLI DEO GLORIA +",
+];
+
+export function drawMotto(since: number, pokes: number) {
   if (since < 0) return motto;
-  const width = Math.max(motto.length, english.length);
+  const other = MOTTOES[(pokes - 1) % MOTTOES.length];
+  const width = Math.max(motto.length, other.length);
   const done = since < GLINT / 2 ? since : GLINT - since;
   return (
-    english.slice(0, done) + motto.padEnd(width).slice(done, width)
+    other.slice(0, done) + motto.padEnd(width).slice(done, width)
   ).trimEnd();
 }
 
@@ -146,10 +153,12 @@ export function drawCat(
   return lines.join("\n");
 }
 
-/* The aqueduct: water runs along the top to the castle. */
+/* The aqueduct: water runs along the top to the castle, over an inscription. */
 
 export function drawAqueduct(t: number) {
   const lines = rows(bay).map((row) => row.repeat(10));
+  // Under the cat, and as wide as four stones.
+  put(lines, 1, 12, "| FESTINA LENTE ");
   if (t > 0) {
     lines[0] = [...lines[0]]
       .map((ch, c) => ((((c - Math.floor(t / 2)) % 8) + 8) % 8 < 3 ? "~" : ch))

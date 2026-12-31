@@ -211,9 +211,11 @@ samp {
   }
 }
 
-.mark {
+.mark,
+.voyage {
   color: var(--fg-mid);
 }
+.voyage:hover,
 .project:is(:hover, :focus-within) .mark {
   color: var(--fg);
 }

@@ -51,19 +51,62 @@ const lens: Draw = (step) => {
   return lines;
 };
 
-// One book slides up out of the shelf and back.
+// The last book slides up out of the shelf and back.
 const BOOKS = [
-  [".--.", "|==|", "|  |", "|  |", "|()|", "|  |", "|  |", "|==|", "|__|"],
-  [".-.", "|#|", "|#|", "| |", "| |", "| |", "|#|", "|_|"],
-  [".---.", "|===|", "| + |", "|   |", "|   |", "|   |", "|   |", "|   |", "|===|", "|___|"],
-  [".--.", "|  |", "|~~|", "|~~|", "|  |", "|  |", "|__|"],
+  art(String.raw`
+.--.
+|==|
+|  |
+|  |
+|  |
+|()|
+|  |
+|  |
+|==|
+|__|
+`),
+  art(String.raw`
+.-.
+|#|
+|#|
+| |
+| |
+| |
+|#|
+|_|
+`),
+  art(String.raw`
+.---.
+|===|
+|   |
+| + |
+|   |
+|   |
+|   |
+|   |
+|   |
+|   |
+|===|
+|   |
+|___|
+`),
+  art(String.raw`
+.--.
+|  |
+|~~|
+|~~|
+|  |
+|  |
+|  |
+|__|
+`),
 ];
 const shelf: Draw = (step) => {
-  const up = step < 0 ? 0 : [0, 1, 2, 3, 3, 2, 1][Math.min(step >> 2, 6)];
-  const lines = Array<string>(15).fill("");
+  const up = step < 0 ? 0 : [0, 1, 3, 4, 4, 3, 1][Math.min(step >> 2, 6)];
+  const lines = Array<string>(ROWS).fill("");
   let col = 1;
   BOOKS.forEach((book, i) => {
-    const top = 13 - book.length - (i === 2 ? up : 0);
+    const top = 13 - book.length - (i === BOOKS.length - 1 ? up : 0);
     book.forEach((row, r) => put(lines, top + r, col, row));
     col += book[0].length;
   });
@@ -171,19 +214,18 @@ const box: Draw = (step) => {
 
 // A website puts itself together.
 const SITE = [
-  " ()=     = = == ",
+  " ()       = = = ",
   "                ",
-  " ======= .----. ",
-  " =====   | o  | ",
-  " ======  |/\\/\\| ",
-  " [===]   '----' ",
+  " ====    .----. ",
+  " ======  | o  | ",
+  " =====   |/\\/\\| ",
+  " [==]    '----' ",
   "                ",
-  " .--. .--. .--. ",
-  " |==| |==| |==| ",
-  " '--' '--' '--' ",
+  " ---  ---  ---  ",
+  " ==   ===  ==   ",
 ];
 const website: Draw = (step) => {
-  const built = step < 0 ? Infinity : step * 8;
+  const built = step < 0 ? Infinity : step * 7;
   return [
     ".----------------.",
     "| o o o  (_____) |",
@@ -207,6 +249,7 @@ const CHAT = art(String.raw`
     /            \
     |            |
     |            |
+    |            |
     \________  __/
              \|
 `);
@@ -215,6 +258,7 @@ const chat: Draw = (step) => {
   if (step < 0 || step >= 16) {
     put(lines, 8, 7, "==== ===");
     put(lines, 9, 7, "=== ==");
+    put(lines, 10, 7, "=====");
   } else {
     put(lines, 8, 7, "o ".repeat((step >> 1) % 4));
   }
@@ -309,15 +353,15 @@ const CALENDAR = art(String.raw`
  .-| |-------| |-.
  | |_|       |_| |
  |     FESTA     |
- |===============|
+ |---------------|
  | . . . . . . . |
  |               |
  | . . . . . . . |
  |               |
  | . . . . . . . |
- |               |
- | . . . . . . . |
- '---------------'
+ |            ___|
+ | . . . . . /  /
+ '-----------'-' 
 `);
 const calendar: Draw = (step) => {
   const lines = [...CALENDAR];

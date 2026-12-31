@@ -22,7 +22,7 @@ import {
 import { useScene } from "./useScene";
 
 export function Sword() {
-  const { ref, poke, t, since } = useScene("sword", GLINT);
+  const { ref, poke, t, since, pokes } = useScene("sword", GLINT);
   return (
     <div
       ref={ref}
@@ -35,7 +35,7 @@ export function Sword() {
       <div className="blade">
         <pre className="ascii">{drawBlade(t, since)}</pre>
         <span className="motto">
-          {` ${drawMotto(motto, "+ DEEDS NOT WORDS +", since)} `}
+          {` ${drawMotto(since, pokes)} `}
         </span>
       </div>
       <pre className="ascii">{tip}</pre>
@@ -51,7 +51,7 @@ export function Aqueduct() {
       ref={ref}
       onClick={poke}
       role="img"
-      aria-label="A Roman aqueduct leading to a castle"
+      aria-label="A Roman aqueduct, inscribed Festina lente, leading to a castle"
       className="aqueduct"
     >
       <pre className="ascii">{drawAqueduct(t)}</pre>
@@ -75,7 +75,7 @@ export function Ship() {
       ref={ref}
       onClick={poke}
       role="img"
-      aria-label="A medieval ship at sea"
+      aria-label="A medieval ship at sea, the Stella Maris"
       className="voyage"
     >
       <pre className="ascii">{drawSea(t)}</pre>
