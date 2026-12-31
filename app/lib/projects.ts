@@ -155,21 +155,6 @@ const localProjects: Project[] = [
     ],
   },
   {
-    slug: "servite",
-    title: "Servite",
-    year: "2026",
-    order: 100,
-    group: "Latin & Faith",
-    tagline: "Website for a lay Catholic fraternity",
-    stack: ["TypeScript", "Next.js", "Tailwind", "Resend"],
-    description:
-      "The story, saints and 38 feast days of the Secular Order of the Servants of Mary, with a contact form that falls back to the visitor's own mail client so nothing is lost.",
-    links: [
-      { label: "site", href: "https://servite-snowy.vercel.app" },
-      { label: "source", href: "https://github.com/F0xhopper/Servite" },
-    ],
-  },
-  {
     slug: "festa",
     title: "Festa",
     year: "2026",
@@ -213,6 +198,9 @@ const localProjects: Project[] = [
   },
 ];
 
+// Repos tagged `portfolio` that are left off all the same.
+const hidden = ["servite"];
+
 // Projects with an `order` come first, lowest first; the rest follow by most
 // recent push.
 function compare(a: Project, b: Project) {
@@ -223,7 +211,7 @@ function compare(a: Project, b: Project) {
 }
 
 export async function getProjects(): Promise<Project[]> {
-  const listed = new Set(localProjects.map((p) => p.slug));
+  const listed = new Set([...localProjects.map((p) => p.slug), ...hidden]);
   const github = await getGithubProjects(listed);
   return [...localProjects, ...github].sort(compare);
 }

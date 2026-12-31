@@ -16,7 +16,7 @@ const REPLIES: Record<string, string> = {
   "q!": "Nice try. The tab has its own close button.",
   w: "E45: 'readonly' option is set (add ! to override)",
   "w!": "E212: Can't open file for writing",
-  help: ":cat  :sail  :sword  :flip  :gate  :1 to :13  :q",
+  help: ":cat  :sail  :sword  :flip  :gate  :1 to :12  :q",
   emacs: "E492: Not an editor command. Not an editor, either.",
   sudo: "You are not in the sudoers file. This incident will be reported.",
 };

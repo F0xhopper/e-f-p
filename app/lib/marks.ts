@@ -342,35 +342,6 @@ const scroll: Draw = (step) => {
   return lines;
 };
 
-// The bell swings and the rose window lights up.
-const CHAPEL = art(String.raw`
-        +
-       /^\
-      / ^ \
-     /_____\
-     | .-. |
-     | |A| |
-    _|_|o|_|_
-   /    _    \
-  /   /' '\   \
- /____\._./____\
- | .-.  _  .-. |
- | |#| / \ |#| |
- | |#| | | |#| |
- |_____|_|_____|
-`);
-const chapel: Draw = (step) => {
-  const lines = [...CHAPEL];
-  if (step < 0) return lines;
-  const left = step % 8 < 4;
-  put(lines, 6, 8, left ? "," : "`");
-  put(lines, 5, left ? 2 : 12, left ? "((" : "))");
-  put(lines, 8, 7, left ? "*" : "'");
-  put(lines, 8, 8, left ? "*" : " ");
-  put(lines, 8, 9, left ? "*" : "'");
-  return lines;
-};
-
 // The days go by until a feast.
 const CALENDAR = art(String.raw`
     _         _
@@ -486,7 +457,6 @@ const drawings: Record<string, Draw> = {
   aiserve247: chat,
   lumen: book,
   lingua: scroll,
-  servite: chapel,
   festa: calendar,
   altum: glass,
   origin: tree,
