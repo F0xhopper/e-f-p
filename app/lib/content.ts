@@ -4,10 +4,9 @@ export const profile = {
   name: "Eden Fox Phillips",
   displayName: "Eden Fox Phillips",
   handle: "e-f-p",
-  role: "AI Engineer",
+  role: "Full-Stack & AI Engineer",
   intro:
-    "I build AI agents, search tools and the full-stack products around them.",
-  jobTitle: "Full-Stack & AI Engineer",
+    "I build AI agents, search tools and the products around them.",
   links: [
     {
       label: "Email",
@@ -25,4 +24,11 @@ export const profile = {
       text: "eden-phillips-8a588b298",
     },
   ],
+};
+
+// The lines at the top and bottom of the page, as on a Unix manual page.
+export const manual = {
+  title: "E-F-P(1)",
+  name: "Projects Manual",
+  updated: process.env.UPDATED ?? "",
 };

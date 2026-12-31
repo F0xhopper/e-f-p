@@ -23,7 +23,11 @@ re-read at most once an hour. A `.portfolio/project.json` in the repo can set
 repos only appear this way when `GITHUB_TOKEN` is set to a fine-grained token
 with read-only Contents and Metadata access.
 
-The ASCII drawings between them are in [app/lib/art.ts](app/lib/art.ts).
+Each one's small drawing is in [app/lib/marks.ts](app/lib/marks.ts), and the large
+ones are in [app/lib/art.ts](app/lib/art.ts).
+
+`curl -L e-f-p.com` gets the page as plain text, from
+[app/lib/manual.ts](app/lib/manual.ts).
 
 ## Running locally
 

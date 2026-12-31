@@ -3,8 +3,9 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { BANNER } from "./lib/banner";
 import { profile } from "./lib/content";
+import { drawSword } from "./lib/scenes";
 
-export const alt = `${profile.displayName}, ${profile.jobTitle}`;
+export const alt = `${profile.displayName}, ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,14 +29,24 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: "64px 80px",
+          padding: "0 72px",
         }}
       >
-        <div style={{ fontSize: 28, lineHeight: 1.2, whiteSpace: "pre" }}>
-          {BANNER}
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <div style={{ fontSize: 25, lineHeight: 1.16, whiteSpace: "pre" }}>
+            {BANNER}
+          </div>
+          <div style={{ fontSize: 21, color: DIM }}>{profile.role}</div>
         </div>
-        <div style={{ marginTop: 36, fontSize: 28, color: DIM }}>
-          {profile.role}
+        <div
+          style={{
+            marginTop: 32,
+            fontSize: 20,
+            lineHeight: 1.1,
+            whiteSpace: "pre",
+          }}
+        >
+          {drawSword(88)}
         </div>
       </div>
     ),

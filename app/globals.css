@@ -158,6 +158,22 @@ samp {
   background: var(--bg);
 }
 
+/* The top and bottom lines of a manual page. A phone only fits the two ends. */
+.manual-line {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.manual-line > :last-child {
+  text-align: right;
+}
+@media (width < 40rem) {
+  .manual-line > :nth-child(2) {
+    visibility: hidden;
+    width: 0;
+    white-space: nowrap;
+  }
+}
+
 /* A group's name, in capitals a space apart. */
 .chapter {
   text-transform: uppercase;

@@ -22,7 +22,7 @@ const jetbrains = localFont({
   variable: "--font-jetbrains",
 });
 
-const title = `${profile.displayName} | ${profile.jobTitle}`;
+const title = `${profile.displayName} | ${profile.role}`;
 const description = `${profile.displayName} is a full-stack and AI engineer building production software and AI systems.`;
 
 export const metadata: Metadata = {
@@ -54,7 +54,7 @@ const personSchema = {
   "@type": "Person",
   name: profile.displayName,
   url: SITE_URL,
-  jobTitle: profile.jobTitle,
+  jobTitle: profile.role,
   description,
   knowsAbout: [
     "Full-stack web development",

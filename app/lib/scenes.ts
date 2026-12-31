@@ -1,4 +1,14 @@
-import { bay, castle, cat, cathedral, sea, ship } from "./art";
+import {
+  bay,
+  castle,
+  cat,
+  cathedral,
+  hilt,
+  motto,
+  sea,
+  ship,
+  tip,
+} from "./art";
 
 // Each function draws one frame of a drawing. `t` counts ticks; `since` counts
 // ticks from when the drawing was last poked, or is -1 when it is at rest.
@@ -76,6 +86,19 @@ export function drawBlade(t: number, since: number) {
     put(lines, 5, at, "==");
   }
   return lines.join("\n");
+}
+
+// The whole sword at rest, for where the page's own layout can't stretch it.
+export function drawSword(width: number) {
+  const blade = rows(drawBlade(0, -1));
+  put(blade, 4, 2, ` ${motto} `);
+  const end = rows(tip);
+  return rows(hilt)
+    .map((row, i) => {
+      const middle = (blade[i] ?? "").slice(0, width - 25).padEnd(width - 25);
+      return row.padEnd(16) + middle + end[i];
+    })
+    .join("\n");
 }
 
 // The motto turns into English a letter at a time, and back.

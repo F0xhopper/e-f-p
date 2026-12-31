@@ -1,11 +1,12 @@
+import { Fragment } from "react";
 import { Aqueduct, Cat, Ship, Sword } from "./components/Ascii";
 import Banner from "./components/Banner";
 import CommandLine from "./components/CommandLine";
 import Mark from "./components/Mark";
 import VimKeys from "./components/VimKeys";
-import { profile } from "./lib/content";
+import { manual, profile } from "./lib/content";
 import { hasMark } from "./lib/marks";
-import { getProjects, groups, type Project } from "./lib/projects";
+import { getSections, type Project } from "./lib/projects";
 
 // Project data comes from GitHub; re-read it at most once an hour.
 export const revalidate = 3600;
@@ -33,6 +34,16 @@ function ContactLinks() {
   );
 }
 
+function ManualLine(props: { left: string; middle: string; right: string }) {
+  return (
+    <div className="manual-line text-fg-dim">
+      <span>{props.left}</span>
+      <span>{props.middle}</span>
+      <span>{props.right}</span>
+    </div>
+  );
+}
+
 function primaryLink(p: Project) {
   return p.links.find((l) => l.label === "site") ?? p.links[0];
 }
@@ -41,7 +52,7 @@ function TitleRow({ p }: { p: Project }) {
   const link = primaryLink(p);
   return (
     <div className="flex items-baseline justify-between gap-[2ch]">
-      <h3 className="font-bold">
+      <h3 className="scroll-my-6 font-bold">
         {link ? (
           <a href={link.href} target="_blank" rel="noopener noreferrer">
             {p.title}
@@ -75,7 +86,15 @@ function ProjectCard({ p, turn }: { p: Project; turn: number }) {
         )}
         {p.stack.length > 0 && (
           <p className="mt-6 text-fg-dim [overflow-wrap:anywhere]">
-            {p.stack.join(" · ")}
+            {p.stack.map((name, i) => (
+              <Fragment key={name}>
+                {i > 0 && " "}
+                <span className="whitespace-nowrap">
+                  {name}
+                  {i < p.stack.length - 1 && " ·"}
+                </span>
+              </Fragment>
+            ))}
           </p>
         )}
       </div>
@@ -84,20 +103,24 @@ function ProjectCard({ p, turn }: { p: Project; turn: number }) {
 }
 
 export default async function Home() {
-  const all = await getProjects();
-  const sections = groups.map((name) => ({
-    name,
-    projects: all.filter((p) => (p.group ?? "Tools") === name),
-  }));
+  const sections = await getSections();
   // Down the page, so that neighbouring drawings take turns.
   const order = sections.flatMap((s) => s.projects);
   return (
     <main className="term mx-auto max-w-[124ch] px-[2ch] py-12 text-fg">
+      <div aria-hidden="true" className="mb-12">
+        <ManualLine
+          left={manual.title}
+          middle={manual.name}
+          right={manual.title}
+        />
+      </div>
+
       <header className="cols gap-y-6">
         <Banner />
         <div>
           <p className="font-bold">{profile.role}</p>
-          <p className="text-fg-mid">{profile.intro}</p>
+          <p className="text-balance text-fg-mid">{profile.intro}</p>
           <div className="mt-6">
             <ContactLinks />
           </div>
@@ -133,6 +156,14 @@ export default async function Home() {
         </div>
         <Aqueduct />
       </div>
+
+      <footer className="mt-12">
+        <ManualLine
+          left={profile.name}
+          middle={manual.updated}
+          right={manual.title}
+        />
+      </footer>
       <VimKeys listId="projects" />
       <CommandLine listId="projects" />
     </main>

@@ -25,6 +25,8 @@ export default function VimKeys({ listId }: { listId: string }) {
         if (scroll) {
           const top = scroll === "top" ? 0 : document.body.scrollHeight;
           window.scrollTo({ top });
+          // In a small window the page's end may be past the last project.
+          link.closest("h3")?.scrollIntoView({ block: "nearest" });
         } else {
           link.closest("li")?.scrollIntoView({ block: "nearest" });
         }

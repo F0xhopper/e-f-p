@@ -227,3 +227,13 @@ export async function getProjects(): Promise<Project[]> {
   const github = await getGithubProjects(listed);
   return [...localProjects, ...github].sort(compare);
 }
+
+export type Section = { name: (typeof groups)[number]; projects: Project[] };
+
+export async function getSections(): Promise<Section[]> {
+  const projects = await getProjects();
+  return groups.map((name) => ({
+    name,
+    projects: projects.filter((p) => (p.group ?? "Tools") === name),
+  }));
+}
