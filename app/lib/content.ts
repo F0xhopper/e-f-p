@@ -5,8 +5,6 @@ export const profile = {
   displayName: "Eden Fox Phillips",
   handle: "e-f-p",
   role: "AI & Full-Stack Engineer",
-  intro:
-    "I build AI agents, search tools and the products around them.",
   links: [
     {
       label: "Email",

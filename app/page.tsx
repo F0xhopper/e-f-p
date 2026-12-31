@@ -118,7 +118,6 @@ export default async function Home() {
         <Banner />
         <div>
           <p className="font-bold">{profile.role}</p>
-          <p className="text-balance text-fg-mid">{profile.intro}</p>
           <div className="mt-6">
             <ContactLinks />
           </div>

@@ -56,7 +56,6 @@ export function writeManual(sections: Section[]) {
     BANNER,
     "",
     profile.role,
-    profile.intro,
     "",
     ...profile.links.map(
       (l) => l.label.padEnd(label) + l.href.replace("mailto:", "")
