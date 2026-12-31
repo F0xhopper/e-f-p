@@ -368,6 +368,39 @@ const calendar: Draw = (step) => {
   return lines;
 };
 
+// A light passes down a scanned page and leaves clean lines behind it. At rest it
+// is halfway; it goes on to the end, and then starts the next page.
+const PAPER = art(String.raw`
+  .----------.__
+  |          |  \
+  |          '---|
+  |              |
+  |              |
+  |              |
+  |              |
+  |              |
+  |              |
+  |              |
+  |              |
+  |              |
+  |              |
+  |              |
+  '--------------'
+`);
+const CLEAN = ["=====", "", "=========", "=======", "=========", "====", "", "========", "=========", "======"];
+const BLURRED = ["=.:'=", "", ".=' :~=.'", "='.:= ~", "~=. '=:.=", ":=.'", "", "='.~ =:.", ".:= '~=.=", "=~.':="];
+const HALFWAY = 7;
+const scan: Draw = (step) => {
+  const lines = [...PAPER];
+  const at = step < 0 ? HALFWAY : 1 + ((HALFWAY - 1 + (step >> 1)) % 13);
+  CLEAN.forEach((clean, i) => {
+    const row = i + 2;
+    put(lines, row, 5, row < at ? clean : BLURRED[i]);
+  });
+  lines[at] = "o================o";
+  return lines;
+};
+
 // The sand runs out and the glass turns over.
 const GLASS = art(String.raw`
  .==============.
@@ -458,6 +491,7 @@ const drawings: Record<string, Draw> = {
   lumen: book,
   lingua: scroll,
   festa: calendar,
+  rebind: scan,
   altum: glass,
   origin: tree,
 };

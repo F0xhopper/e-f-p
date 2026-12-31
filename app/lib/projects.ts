@@ -169,6 +169,18 @@ const localProjects: Project[] = [
     ],
   },
   {
+    slug: "rebind",
+    title: "Rebind",
+    year: "2026",
+    order: 115,
+    group: "Latin & Faith",
+    tagline: "Turns scans of old books into clean ebooks",
+    stack: ["Python", "Claude", "GPT", "Gemini", "Mistral OCR", "llama.cpp"],
+    description:
+      "Reads every page twice, with an AI model and a conventional OCR engine, and flags each word they disagree on, so nothing gets quietly rewritten. Chosen by testing ten models on pages printed between 1743 and 1924.",
+    links: [],
+  },
+  {
     slug: "altum",
     title: "Altum",
     year: "2026",
