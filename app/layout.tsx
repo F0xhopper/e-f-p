@@ -23,7 +23,7 @@ const jetbrains = localFont({
 });
 
 const title = `${profile.displayName} | ${profile.role}`;
-const description = `${profile.displayName} is a full-stack and AI engineer building production software and AI systems.`;
+const description = `${profile.displayName} is an AI and full-stack engineer building production software and AI systems.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
