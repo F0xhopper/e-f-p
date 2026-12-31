@@ -110,6 +110,8 @@ function ProjectCard({ p }: { p: Project }) {
 
 export default async function Home() {
   const sections = await getSections();
+  // The ship takes the first empty cell at the end of a group.
+  const harbour = sections.find((s) => s.projects.length % 2 === 1);
   return (
     <main className="term mx-auto max-w-[124ch] px-[2ch] py-12 text-fg">
       <header className="cols gap-y-6">
@@ -128,15 +130,14 @@ export default async function Home() {
       </div>
 
       <div id="projects">
-        {sections.map(({ name, projects }, i) => (
-          <section key={name} className="mt-18">
-            <h2 className="chapter">{name}</h2>
+        {sections.map((section) => (
+          <section key={section.name} className="mt-18">
+            <h2 className="chapter">{section.name}</h2>
             <ul className="cols mt-12 gap-y-12">
-              {projects.map((p) => (
+              {section.projects.map((p) => (
                 <ProjectCard key={p.slug} p={p} />
               ))}
-              {/* The ship takes the first group's last cell, if it is empty. */}
-              {i === 0 && projects.length % 2 === 1 && (
+              {section === harbour && (
                 <li>
                   <Ship />
                 </li>

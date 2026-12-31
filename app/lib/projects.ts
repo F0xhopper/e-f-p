@@ -3,12 +3,7 @@ import { getGithubProjects } from "./github.ts";
 export type ProjectLink = { label: string; href: string };
 
 // In the order they appear on the page.
-export const groups = [
-  "Agents & Search",
-  "Products",
-  "Latin & Faith",
-  "Tools",
-] as const;
+export const groups = ["AI", "Products", "Tools"] as const;
 
 export type Project = {
   slug: string;
@@ -32,7 +27,7 @@ const localProjects: Project[] = [
     title: "Peritus",
     year: "2026",
     order: 10,
-    group: "Agents & Search",
+    group: "AI",
     tagline: "Research agent that builds a vetted library",
     stack: ["Python", "FastAPI", "Postgres", "pgvector", "Rust", "Claude API"],
     description:
@@ -42,81 +37,11 @@ const localProjects: Project[] = [
     ],
   },
   {
-    slug: "cognita-mcp",
-    title: "Cognita",
-    year: "2026",
-    order: 20,
-    group: "Agents & Search",
-    tagline: "MCP server for searching your own library",
-    stack: ["Python", "MCP", "Postgres", "pgvector", "Claude API"],
-    description:
-      "Add your PDFs and EPUBs, and 15 tools let your AI agent search them by meaning and by exact wording, with citations down to the page.",
-    links: [
-      { label: "source", href: "https://github.com/F0xhopper/Cognita-MCP" },
-    ],
-  },
-  {
-    slug: "logica",
-    title: "Logica",
-    year: "2026",
-    order: 30,
-    group: "Agents & Search",
-    tagline: "Turns arguments into interactive maps",
-    stack: ["TypeScript", "React", "React Flow", "Hono", "Claude API"],
-    description:
-      "Paste an argument and watch it stream into a map of 10 kinds of statement, from premises to rebuttals. Quotes it can't find in the source get flagged.",
-    links: [
-      { label: "source", href: "https://github.com/F0xhopper/logica" },
-    ],
-  },
-  {
-    slug: "studio-apply",
-    title: "Studio Apply",
-    year: "2025",
-    order: 40,
-    group: "Products",
-    tagline: "Client portal for creative studios",
-    stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
-    description:
-      "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
-    links: [
-      { label: "site", href: "https://studioapply.com" },
-    ],
-  },
-  {
-    slug: "importo",
-    title: "Importo",
-    year: "2025",
-    order: 50,
-    group: "Products",
-    tagline: "Shopify app that turns files into products",
-    stack: ["TypeScript", "Remix", "Shopify API", "OpenAI", "Mistral OCR", "BullMQ"],
-    description:
-      "Drop in a PDF catalog, a spreadsheet or up to 25 photos and get ready-to-sell products, with titles, prices, variants and stock filled in. Over 300 installs on the Shopify App Store.",
-    links: [
-      { label: "site", href: "https://apps.shopify.com/importo" },
-    ],
-  },
-  {
-    slug: "acta",
-    title: "Acta",
-    year: "2026",
-    order: 60,
-    group: "Products",
-    tagline: "Web studio that runs itself",
-    stack: ["TypeScript", "Claude Code", "Next.js", "Playwright", "Hono", "Vercel"],
-    description:
-      "It has checked over 5,500 local businesses. The ones it picks get a finished website before anyone contacts them. I only approve the sites and answer replies.",
-    links: [
-      { label: "site", href: "https://actastudio.co.uk" },
-    ],
-  },
-  {
     slug: "webhq-chatbot",
     title: "WebHQ Chatbot",
     year: "2026",
-    order: 70,
-    group: "Products",
+    order: 20,
+    group: "AI",
     tagline: "Website chatbot that sticks to the facts",
     stack: ["C#", "Next.js", "MongoDB", "Azure", "OpenAI"],
     description:
@@ -126,11 +51,51 @@ const localProjects: Project[] = [
     ],
   },
   {
+    slug: "cognita-mcp",
+    title: "Cognita",
+    year: "2026",
+    order: 30,
+    group: "AI",
+    tagline: "MCP server for searching your own library",
+    stack: ["Python", "MCP", "Postgres", "pgvector", "Claude API"],
+    description:
+      "Add your PDFs and EPUBs, and 15 tools let your AI agent search them by meaning and by exact wording, with citations down to the page.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Cognita-MCP" },
+    ],
+  },
+  {
+    slug: "rebind",
+    title: "Rebind",
+    year: "2026",
+    order: 40,
+    group: "AI",
+    tagline: "Turns scans of old books into clean ebooks",
+    stack: ["Python", "Claude", "GPT", "Gemini", "Mistral OCR", "llama.cpp"],
+    description:
+      "Reads every page twice, with an AI model and a conventional OCR engine, and flags each word they disagree on, so nothing gets quietly rewritten. Chosen by testing ten models on pages printed between 1743 and 1924.",
+    links: [],
+  },
+  {
+    slug: "logica",
+    title: "Logica",
+    year: "2026",
+    order: 50,
+    group: "AI",
+    tagline: "Turns arguments into interactive maps",
+    stack: ["TypeScript", "React", "React Flow", "Hono", "Claude API"],
+    description:
+      "Paste an argument and watch it stream into a map of 10 kinds of statement, from premises to rebuttals. Quotes it can't find in the source get flagged.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/logica" },
+    ],
+  },
+  {
     slug: "lumen",
     title: "Lumen",
     year: "2026",
-    order: 80,
-    group: "Latin & Faith",
+    order: 60,
+    group: "AI",
     tagline: "Study companion for the Summa Theologica",
     stack: ["TypeScript", "Next.js", "Python", "FastAPI", "Pinecone", "OpenAI"],
     description:
@@ -141,11 +106,53 @@ const localProjects: Project[] = [
     ],
   },
   {
+    slug: "importo",
+    title: "Importo",
+    year: "2025",
+    order: 70,
+    group: "Products",
+    tagline: "Shopify app that turns files into products",
+    stack: ["TypeScript", "Remix", "Shopify API", "OpenAI", "Mistral OCR", "BullMQ"],
+    description:
+      "Drop in a PDF catalog, a spreadsheet or up to 25 photos and get ready-to-sell products, with titles, prices, variants and stock filled in. Over 300 installs on the Shopify App Store.",
+    links: [
+      { label: "site", href: "https://apps.shopify.com/importo" },
+    ],
+  },
+  {
+    slug: "studio-apply",
+    title: "Studio Apply",
+    year: "2025",
+    order: 80,
+    group: "Products",
+    tagline: "Client portal for creative studios",
+    stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
+    description:
+      "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
+    links: [
+      { label: "site", href: "https://studioapply.com" },
+    ],
+  },
+  {
+    slug: "acta",
+    title: "Acta",
+    year: "2026",
+    order: 90,
+    group: "Products",
+    tagline: "Web studio that runs itself",
+    stack: ["TypeScript", "Claude Code", "Next.js", "Playwright", "Hono", "Vercel"],
+    description:
+      "It has checked over 5,500 local businesses. The ones it picks get a finished website before anyone contacts them. I only approve the sites and answer replies.",
+    links: [
+      { label: "site", href: "https://actastudio.co.uk" },
+    ],
+  },
+  {
     slug: "lingua",
     title: "Lingua",
     year: "2026",
-    order: 90,
-    group: "Latin & Faith",
+    order: 100,
+    group: "Tools",
     tagline: "Daily Latin reading tutor",
     stack: ["Rust", "Axum", "Next.js", "Supabase", "SQLite", "Claude API"],
     description:
@@ -155,36 +162,10 @@ const localProjects: Project[] = [
     ],
   },
   {
-    slug: "festa",
-    title: "Festa",
-    year: "2026",
-    order: 110,
-    group: "Latin & Faith",
-    tagline: "Traditional Roman calendar for Obsidian",
-    stack: ["TypeScript", "Obsidian API", "esbuild", "Vitest"],
-    description:
-      "Puts the feast of the day from the 1962 Missal in your daily notes, with its rank, fasting rules and Mass readings. Every day from 2020 to 2040, offline.",
-    links: [
-      { label: "source", href: "https://github.com/F0xhopper/Festa" },
-    ],
-  },
-  {
-    slug: "rebind",
-    title: "Rebind",
-    year: "2026",
-    order: 115,
-    group: "Latin & Faith",
-    tagline: "Turns scans of old books into clean ebooks",
-    stack: ["Python", "Claude", "GPT", "Gemini", "Mistral OCR", "llama.cpp"],
-    description:
-      "Reads every page twice, with an AI model and a conventional OCR engine, and flags each word they disagree on, so nothing gets quietly rewritten. Chosen by testing ten models on pages printed between 1743 and 1924.",
-    links: [],
-  },
-  {
     slug: "altum",
     title: "Altum",
     year: "2026",
-    order: 120,
+    order: 110,
     group: "Tools",
     tagline: "Deep work timer for the terminal",
     stack: ["Go", "Bubble Tea", "SQLite"],
@@ -198,7 +179,7 @@ const localProjects: Project[] = [
     slug: "origin",
     title: "Origin",
     year: "2026",
-    order: 130,
+    order: 120,
     group: "Tools",
     tagline: "Terminal time machine for word origins",
     stack: ["Rust", "Ratatui", "Crossterm", "Clap"],
@@ -206,6 +187,20 @@ const localProjects: Project[] = [
       "42 words so far, traced through 23 languages. Each opens as a tree, modern form on the left and ancient root on the right, that you walk with Vim keys.",
     links: [
       { label: "source", href: "https://github.com/F0xhopper/Origin" },
+    ],
+  },
+  {
+    slug: "festa",
+    title: "Festa",
+    year: "2026",
+    order: 130,
+    group: "Tools",
+    tagline: "Traditional Roman calendar for Obsidian",
+    stack: ["TypeScript", "Obsidian API", "esbuild", "Vitest"],
+    description:
+      "Puts the feast of the day from the 1962 Missal in your daily notes, with its rank, fasting rules and Mass readings. Every day from 2020 to 2040, offline.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Festa" },
     ],
   },
 ];
