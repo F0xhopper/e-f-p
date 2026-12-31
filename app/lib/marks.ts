@@ -1,7 +1,6 @@
 // A small drawing for each project, by slug, that acts out what the project does.
-// `step` counts through one showing, 0 to SHOW - 1; at rest it is -1. They are set
-// in smaller type than the page, so that fifteen rows of eighteen characters take
-// up six lines of text and eleven characters.
+// `step` counts through one showing, 0 to SHOW - 1; at rest it is -1. All are
+// fifteen rows, which is ten lines of text, and at most eighteen characters wide.
 
 export const SHOW = 26;
 const ROWS = 15;

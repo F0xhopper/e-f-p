@@ -100,7 +100,6 @@ samp {
 .voyage {
   font-size: min(1em, calc((100vw - 2.25rem) / 23));
   line-height: calc(var(--line) * 2 / 3);
-  user-select: none;
 }
 
 .sword {
@@ -182,12 +181,23 @@ samp {
    both. */
 .project {
   display: grid;
-  grid-template-columns: 11ch minmax(0, 1fr);
+  grid-template-columns: 18ch minmax(0, 1fr);
   column-gap: 2ch;
+}
+/* The smallest phones have no room beside the drawing. */
+@media (width < 22rem) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--line);
+  }
 }
 .details {
   grid-column: 1 / -1;
-  margin-top: var(--line);
+}
+@media (width >= 22rem) {
+  .details {
+    margin-top: var(--line);
+  }
 }
 @media (width >= 40rem) {
   .mark {
@@ -201,15 +211,8 @@ samp {
   }
 }
 
-/* Finer type than the page's, five rows to every two lines. */
 .mark {
-  color: color-mix(in srgb, var(--fg), var(--fg-mid));
-}
-.mark .ascii {
-  font-size: 0.6em;
-  line-height: calc(var(--line) * 2 / 5);
-  /* Not left to the rows, whose height the browser rounds. */
-  height: calc(var(--line) * 6);
+  color: var(--fg-mid);
 }
 .project:is(:hover, :focus-within) .mark {
   color: var(--fg);

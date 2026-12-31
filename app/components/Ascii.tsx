@@ -90,18 +90,18 @@ export function Ship() {
 }
 
 export function Cat() {
-  const { ref, poke, t, since, pokes } = useScene("cat", MEOW);
+  const { ref, poke, isHeld, t, since, pokes } = useScene("cat", MEOW);
   const [look, setLook] = useState(0);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       const box = ref.current?.getBoundingClientRect();
-      if (!box) return;
+      if (!box || isHeld()) return;
       setLook(e.clientX < box.left ? -1 : e.clientX > box.right ? 1 : 0);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [ref]);
+  }, [ref, isHeld]);
 
   return (
     <div ref={ref} onClick={poke} role="img" aria-label="A cat">

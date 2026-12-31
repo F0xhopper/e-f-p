@@ -66,7 +66,7 @@ function ProjectCard({ p, turn }: { p: Project; turn: number }) {
       )}
       <div>
         <TitleRow p={p} />
-        <p className="[overflow-wrap:anywhere]">{p.tagline}</p>
+        <p className="text-balance [overflow-wrap:anywhere]">{p.tagline}</p>
       </div>
       <div className="details">
         {p.description && (
