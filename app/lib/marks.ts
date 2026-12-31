@@ -487,7 +487,7 @@ const drawings: Record<string, Draw> = {
   "studio-apply": easel,
   importo: box,
   acta: website,
-  aiserve247: chat,
+  "webhq-chatbot": chat,
   lumen: book,
   lingua: scroll,
   festa: calendar,

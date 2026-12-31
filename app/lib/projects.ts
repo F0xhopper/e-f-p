@@ -112,17 +112,17 @@ const localProjects: Project[] = [
     ],
   },
   {
-    slug: "aiserve247",
-    title: "AIServe247",
-    year: "2024",
+    slug: "webhq-chatbot",
+    title: "WebHQ Chatbot",
+    year: "2026",
     order: 70,
     group: "Products",
-    tagline: "Customer support chatbot with a built-in CRM",
+    tagline: "Website chatbot that sticks to the facts",
     stack: ["C#", "Next.js", "MongoDB", "Azure", "OpenAI"],
     description:
-      "Automated responses to routine enquiries, with customer records and conversation history in one place.",
+      "Learns a business from its own website and answers visitors with the right page attached. On one client's 63 test questions, my rebuild took correct answers from 37% to 92%, with nothing made up.",
     links: [
-      { label: "site", href: "https://aiserve247.com" },
+      { label: "site", href: "https://webhq.uk" },
     ],
   },
   {
