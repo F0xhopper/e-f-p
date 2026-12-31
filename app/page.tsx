@@ -56,11 +56,11 @@ function TitleRow({ p }: { p: Project }) {
   );
 }
 
-function ProjectCard({ p, turn }: { p: Project; turn: number }) {
+function ProjectCard({ p }: { p: Project }) {
   return (
     <li className="project scroll-my-6">
       {hasMark(p.slug) ? (
-        <Mark slug={p.slug} turn={turn} />
+        <Mark slug={p.slug} />
       ) : (
         <div className="mark" />
       )}
@@ -94,8 +94,6 @@ function ProjectCard({ p, turn }: { p: Project; turn: number }) {
 
 export default async function Home() {
   const sections = await getSections();
-  // Down the page, so that neighbouring drawings take turns.
-  const order = sections.flatMap((s) => s.projects);
   return (
     <main className="term mx-auto max-w-[124ch] px-[2ch] py-12 text-fg">
       <header className="cols gap-y-6">
@@ -119,7 +117,7 @@ export default async function Home() {
             <h2 className="chapter">{name}</h2>
             <ul className="cols mt-12 gap-y-12">
               {projects.map((p) => (
-                <ProjectCard key={p.slug} p={p} turn={order.indexOf(p)} />
+                <ProjectCard key={p.slug} p={p} />
               ))}
               {/* The ship takes the first group's last cell, if it is empty. */}
               {i === 0 && projects.length % 2 === 1 && (

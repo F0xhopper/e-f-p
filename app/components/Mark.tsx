@@ -2,37 +2,51 @@
 
 import { useEffect } from "react";
 import { SHOW, drawMark } from "../lib/marks";
+import { TICK } from "../lib/scenes";
 import { useScene } from "./useScene";
 
-// How many marks take turns before the first shows again: about a screenful.
-const TURNS = 7;
-
-// A project's small drawing. It acts out its scene when its turn comes, and
-// straight away when the project is hovered, focused or clicked.
-export default function Mark({ slug, turn }: { slug: string; turn: number }) {
-  const { ref, poke, t, since } = useScene(slug, SHOW);
+// A project's small drawing. It acts out its scene once, when the reader first
+// gets to it, and again whenever the project is hovered, focused or clicked.
+export default function Mark({ slug }: { slug: string }) {
+  const { ref, poke, play, since } = useScene(slug, SHOW, false);
 
   useEffect(() => {
-    const card = ref.current?.closest("li");
-    if (!card) return;
+    const mark = ref.current;
+    const card = mark?.closest("li");
+    if (!mark || !card) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        if (!entry.isIntersecting) return;
+        // The second in a row waits for the first to finish.
+        const before = card.previousElementSibling as HTMLElement | null;
+        const second = before?.offsetTop === card.offsetTop;
+        timer = setTimeout(show, (second ? SHOW + 6 : 4) * TICK);
+      },
+      { threshold: 0.8 }
+    );
     const show = () => {
-      if (!still.matches) poke();
+      clearTimeout(timer);
+      observer.disconnect();
+      if (!still.matches) play();
     };
+    observer.observe(mark);
     card.addEventListener("pointerenter", show);
     card.addEventListener("focusin", show);
     return () => {
+      clearTimeout(timer);
+      observer.disconnect();
       card.removeEventListener("pointerenter", show);
       card.removeEventListener("focusin", show);
     };
-  }, [ref, poke]);
+  }, [ref, play]);
 
-  // The first few ticks are a pause, so nothing moves as the page appears.
-  const idle = (t % (TURNS * SHOW)) - (turn % TURNS) * SHOW - SHOW / 2;
-  const step = since >= 0 ? since : idle >= 0 && idle < SHOW ? idle : -1;
   return (
     <div ref={ref} onClick={poke} className="mark" aria-hidden="true">
-      <pre className="ascii">{drawMark(slug, step)}</pre>
+      <pre className="ascii">{drawMark(slug, since)}</pre>
     </div>
   );
 }

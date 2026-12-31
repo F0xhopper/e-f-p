@@ -19,9 +19,9 @@ function isSelected(element: Element) {
 }
 
 // Ticks while the drawing is on screen. Poking it runs its trick for
-// `duration` ticks. With reduced motion only the trick moves. It holds still while
+// `duration` ticks. With reduced motion, or unless `ambient`, only the trick moves. It holds still while
 // it is being highlighted, as redrawing the text would lose the selection.
-export function useScene(name: string, duration: number) {
+export function useScene(name: string, duration: number, ambient = true) {
   const ref = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState(REST);
 
@@ -36,6 +36,14 @@ export function useScene(name: string, duration: number) {
     setFrame((f) => ({ ...f, since: 0, pokes: f.pokes + 1 }));
   }, [isHeld]);
 
+  // Pokes it unless its trick is already running.
+  const play = useCallback(() => {
+    if (isHeld()) return;
+    setFrame((f) =>
+      f.since >= 0 ? f : { ...f, since: 0, pokes: f.pokes + 1 }
+    );
+  }, [isHeld]);
+
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
@@ -45,7 +53,7 @@ export function useScene(name: string, duration: number) {
     const tick = () => {
       if (isHeld()) return;
       setFrame((f) => {
-        if (f.since < 0 && still.matches) return f;
+        if (f.since < 0 && (still.matches || !ambient)) return f;
         const next = f.since < 0 || f.since + 1 >= duration ? -1 : f.since + 1;
         return {
           ...f,
@@ -93,7 +101,7 @@ export function useScene(name: string, duration: number) {
       window.removeEventListener("blur", onUp);
       window.removeEventListener(POKE, onPoke);
     };
-  }, [name, duration, poke, isHeld]);
+  }, [name, duration, ambient, poke, isHeld]);
 
-  return { ref, poke, isHeld, ...frame };
+  return { ref, poke, play, isHeld, ...frame };
 }
