@@ -4,7 +4,7 @@ import Banner from "./components/Banner";
 import CommandLine from "./components/CommandLine";
 import Mark from "./components/Mark";
 import VimKeys from "./components/VimKeys";
-import { manual, profile } from "./lib/content";
+import { profile } from "./lib/content";
 import { hasMark } from "./lib/marks";
 import { getSections, type Project } from "./lib/projects";
 
@@ -31,16 +31,6 @@ function ContactLinks() {
         </li>
       ))}
     </ul>
-  );
-}
-
-function ManualLine(props: { left: string; middle: string; right: string }) {
-  return (
-    <div className="manual-line text-fg-dim">
-      <span>{props.left}</span>
-      <span>{props.middle}</span>
-      <span>{props.right}</span>
-    </div>
   );
 }
 
@@ -108,14 +98,6 @@ export default async function Home() {
   const order = sections.flatMap((s) => s.projects);
   return (
     <main className="term mx-auto max-w-[124ch] px-[2ch] py-12 text-fg">
-      <div aria-hidden="true" className="mb-12">
-        <ManualLine
-          left={manual.title}
-          middle={manual.name}
-          right={manual.title}
-        />
-      </div>
-
       <header className="cols gap-y-6">
         <Banner />
         <div>
@@ -156,14 +138,6 @@ export default async function Home() {
         </div>
         <Aqueduct />
       </div>
-
-      <footer className="mt-12">
-        <ManualLine
-          left={profile.name}
-          middle={manual.updated}
-          right={manual.title}
-        />
-      </footer>
       <VimKeys listId="projects" />
       <CommandLine listId="projects" />
     </main>

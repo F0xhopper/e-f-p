@@ -1,11 +1,10 @@
 import { BANNER } from "./banner";
-import { manual, profile } from "./content";
+import { profile } from "./content";
 import { MARK_WIDTH, drawMark, hasMark } from "./marks";
 import type { Project, Section } from "./projects";
 import { drawAqueduct, drawCastle, drawSword } from "./scenes";
 
-// The page as plain text, laid out like a Unix manual page for a terminal of 80
-// columns.
+// The page as plain text, laid out for a terminal of 80 columns.
 
 const WIDTH = 78;
 const MARK = MARK_WIDTH + 2;
@@ -18,11 +17,6 @@ function wrap(text: string, width: number) {
     else lines[lines.length - 1] = line ? `${line} ${word}` : word;
   }
   return lines;
-}
-
-function spread(left: string, middle: string, right: string) {
-  const start = Math.floor((WIDTH - middle.length) / 2);
-  return (left.padEnd(start) + middle).padEnd(WIDTH - right.length) + right;
 }
 
 function project(p: Project) {
@@ -59,8 +53,6 @@ function landscape() {
 export function writeManual(sections: Section[]) {
   const label = Math.max(...profile.links.map((l) => l.label.length)) + 2;
   const lines = [
-    spread(manual.title, manual.name, manual.title),
-    "",
     BANNER,
     "",
     profile.role,
@@ -78,8 +70,6 @@ export function writeManual(sections: Section[]) {
     ]),
     "",
     ...landscape(),
-    "",
-    spread(profile.name, manual.updated, manual.title),
   ];
   return (
     lines

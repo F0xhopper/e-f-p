@@ -25,10 +25,3 @@ export const profile = {
     },
   ],
 };
-
-// The lines at the top and bottom of the page, as on a Unix manual page.
-export const manual = {
-  title: "E-F-P(1)",
-  name: "Projects Manual",
-  updated: process.env.UPDATED ?? "",
-};
