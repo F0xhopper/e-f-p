@@ -18,8 +18,8 @@ export const profile = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/eden-phillips-8a588b298/",
-      text: "eden-phillips-8a588b298",
+      href: "https://www.linkedin.com/in/eden-fox-phillips/",
+      text: "eden-fox-phillips",
     },
   ],
 };
