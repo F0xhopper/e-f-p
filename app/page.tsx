@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Ship, Sword } from "./components/Ascii";
+import { Ship } from "./components/Ascii";
 import Banner from "./components/Banner";
 import CommandLine from "./components/CommandLine";
 import Mark from "./components/Mark";
@@ -123,10 +123,6 @@ export default async function Home() {
           </div>
         </div>
       </header>
-
-      <div className="mt-12">
-        <Sword />
-      </div>
 
       <div id="projects">
         {sections.map((section) => (

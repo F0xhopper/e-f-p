@@ -1,4 +1,3 @@
-import { sword } from "./art";
 import { BANNER } from "./banner";
 import { profile } from "./content";
 import { MARK_WIDTH, drawMark, hasMark } from "./marks";
@@ -49,8 +48,6 @@ export function writeManual(sections: Section[]) {
     ...profile.links.map(
       (l) => l.label.padEnd(label) + l.href.replace("mailto:", "")
     ),
-    "",
-    sword,
     ...sections.flatMap(({ name, projects }) => [
       "",
       name.toUpperCase(),

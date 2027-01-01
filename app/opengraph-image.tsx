@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { sword } from "./lib/art";
 import { BANNER } from "./lib/banner";
 import { profile } from "./lib/content";
 
@@ -37,16 +36,6 @@ export default async function Image() {
             {BANNER}
           </div>
           <div style={{ fontSize: 21, color: DIM }}>{profile.role}</div>
-        </div>
-        <div
-          style={{
-            marginTop: 32,
-            fontSize: 20,
-            lineHeight: 1.1,
-            whiteSpace: "pre",
-          }}
-        >
-          {sword}
         </div>
       </div>
     ),

@@ -1,6 +1,5 @@
 "use client";
 
-import { sword } from "../lib/art";
 import {
   BELLS,
   SAIL,
@@ -9,14 +8,6 @@ import {
   drawShip,
 } from "../lib/scenes";
 import { useScene } from "./useScene";
-
-export function Sword() {
-  return (
-    <pre role="img" aria-label="A sword" className="ascii">
-      {sword}
-    </pre>
-  );
-}
 
 export function Ship() {
   const { ref, poke, t, since } = useScene("ship", SAIL);

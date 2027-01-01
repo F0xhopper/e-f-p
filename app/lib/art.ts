@@ -2,12 +2,6 @@
 // of the grid, so keep each drawing's row count a multiple of three, and no
 // wider than 38 characters so it fits a phone.
 
-export const sword = [
-  "      /\\",
-  "(+)XXX||======================-->",
-  "      \\/",
-].join("\n");
-
 export const cathedral = [
   "      +                        +",
   "      |                        |",
