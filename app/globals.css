@@ -65,7 +65,6 @@ samp {
 ::selection {
   background: var(--fg);
   color: var(--bg);
-  text-shadow: none;
 }
 
 .term a {
@@ -79,7 +78,6 @@ samp {
   background: var(--fg);
   color: var(--bg);
   text-decoration: none;
-  text-shadow: none;
   outline: none;
 }
 
@@ -98,66 +96,13 @@ samp {
 /* Drawings: rows closer than the text's, three to every two lines. They shrink
    only when 38 characters no longer fit the screen. */
 .ascii,
-.aqueduct,
 .voyage {
   font-size: min(1em, calc((100vw - 2.25rem) / 23));
   line-height: calc(var(--line) * 2 / 3);
 }
 
-/* The light of an old screen, on the name, the drawings and the projects' names.
-   The text to be read stays sharp. */
-.banner,
-.ascii,
-.motto,
-h3 {
-  text-shadow:
-    0 0 1px rgb(255 255 255 / 0.35),
-    0 0 9px rgb(255 255 255 / 0.5),
-    0 0 22px rgb(190 215 255 / 0.28);
-}
-
-.sword {
-  container-type: inline-size;
-  display: flex;
-}
-.aqueduct .ascii,
-.voyage .ascii,
-.sword .ascii {
+.voyage .ascii {
   font-size: inherit;
-}
-.blade {
-  position: relative;
-  overflow: hidden;
-  /* What the hilt (16) and the tip (9) leave. */
-  width: round(down, 100cqw - 25ch, 1ch);
-}
-.motto {
-  position: absolute;
-  top: calc(var(--line) * 8 / 3);
-  left: 2ch;
-  line-height: calc(var(--line) * 2 / 3);
-  white-space: pre;
-  background: var(--bg);
-}
-@media (width < 40rem) {
-  .motto {
-    display: none;
-  }
-}
-
-/* Only whole bays. The castle is six rows taller, so the bays start lower. */
-.aqueduct {
-  position: relative;
-  padding-top: calc(var(--line) * 4);
-  overflow: hidden;
-  width: round(down, 100%, 12ch);
-}
-/* Where four bays would fit, the castle would stand on half the inscription,
-   so there are three, as on a phone. */
-@media (29.25rem <= width < 37rem) {
-  .aqueduct {
-    width: 36ch;
-  }
 }
 
 .voyage {
@@ -171,27 +116,6 @@ h3 {
   left: round(down, (100% - 29ch) * 0.7, 1ch);
   background: var(--bg);
 }
-/* It hides what is behind it, but for the sky over its left tower, its first six
-   columns and rows, where the rider passes. */
-.castle {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background:
-    linear-gradient(var(--bg) 0 0) right / calc(100% - 6ch) 100% no-repeat,
-    linear-gradient(var(--bg) 0 0) bottom / 100% 60% no-repeat;
-}
-.rider {
-  position: absolute;
-  top: 0;
-  width: 17ch;
-}
-@media (width < 40rem) {
-  .rider {
-    display: none;
-  }
-}
-
 /* A group's name, in capitals a space apart. */
 .chapter {
   text-transform: uppercase;
@@ -239,29 +163,6 @@ h3 {
 .voyage:hover,
 .project:is(:hover, :focus-within) .mark {
   color: var(--fg);
-}
-
-/* The cat sits on the aqueduct, whose first four lines are empty but for the
-   castle, and hides the rider as he passes behind. A phone has one bay clear of
-   the castle, so there the cat sits on that, a column to the left so that its
-   tail hangs in the sky over the low tower. */
-.perch {
-  position: relative;
-  z-index: 1;
-  width: 17ch;
-  margin-bottom: calc(var(--line) * -4);
-}
-.perch .ascii {
-  margin-left: -1ch;
-}
-@media (width >= 40rem) {
-  .perch {
-    margin-left: 12ch;
-    background: var(--bg);
-  }
-  .perch .ascii {
-    margin-left: 0;
-  }
 }
 
 /* Vim's last line, which only shows once someone types a colon. */

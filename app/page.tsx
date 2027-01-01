@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Aqueduct, Cat, Ship, Sword } from "./components/Ascii";
+import { Ship, Sword } from "./components/Ascii";
 import Banner from "./components/Banner";
 import CommandLine from "./components/CommandLine";
 import Mark from "./components/Mark";
@@ -146,12 +146,6 @@ export default async function Home() {
         ))}
       </div>
 
-      <div className="mt-18">
-        <div className="perch">
-          <Cat />
-        </div>
-        <Aqueduct />
-      </div>
       <VimKeys listId="projects" />
       <CommandLine listId="projects" />
     </main>

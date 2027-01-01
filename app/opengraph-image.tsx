@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { sword } from "./lib/art";
 import { BANNER } from "./lib/banner";
 import { profile } from "./lib/content";
-import { drawSword } from "./lib/scenes";
 
 export const alt = `${profile.displayName}, ${profile.role}`;
 export const size = { width: 1200, height: 630 };
@@ -46,7 +46,7 @@ export default async function Image() {
             whiteSpace: "pre",
           }}
         >
-          {drawSword(88)}
+          {sword}
         </div>
       </div>
     ),

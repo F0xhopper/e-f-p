@@ -2,31 +2,11 @@
 // of the grid, so keep each drawing's row count a multiple of three, and no
 // wider than 38 characters so it fits a phone.
 
-// A sword in three parts: the blade between the hilt and the tip stretches to
-// the width of the page.
-export const hilt = [
-  "              /\\",
-  "              ||",
-  "   .--.       ||",
-  "  /    \\ _____||",
-  " (  ++  )XXXXX||",
-  "  \\    / \"\"\"\"\"||",
-  "   '--'       ||",
-  "              ||",
-  "              \\/",
+export const sword = [
+  "      /\\",
+  "(+)XXX||======================-->",
+  "      \\/",
 ].join("\n");
-export const tip = [
-  "         ",
-  "         ",
-  "         ",
-  "--.__    ",
-  "======-->",
-  "--'\"\"    ",
-  "         ",
-  "         ",
-  "         ",
-].join("\n");
-export const motto = "+ ACTA NON VERBA +";
 
 export const cathedral = [
   "      +                        +",
@@ -53,19 +33,6 @@ export const cathedral = [
   "  | || || |    | |  | |    | || || |",
   "__|_||_||_|____|_|__|_|____|_||_||_|__",
   "--------------------------------------",
-].join("\n");
-
-// One bay of an aqueduct, twelve characters wide, repeated across the page.
-export const bay = [
-  "____________",
-  "|___|___|___",
-  "  .------.  ",
-  " /        \\ ",
-  "|          |",
-  "|          |",
-  "|          |",
-  "|          |",
-  "|          |",
 ].join("\n");
 
 export const ship = [
@@ -95,48 +62,4 @@ export const sea = [
   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
   "  ~~~    ~~~~~~~ ~~   ~~~~~  ~~~    ~~~~~~~ ~~   ~~~~~  ~~~    ~~~~~~~ ~~   ~~~~~  ~~~    ~~~~~~~ ~~   ~~~~~  ~~~    ~~~",
   "~~~~~~~ ~~   ~~~~~  ~~~    ~~~~~~~ ~~   ~~~~~  ~~~    ~~~~~~~ ~~   ~~~~~  ~~~    ~~~~~~~ ~~   ~~~~~  ~~~    ~~~~~~~ ~~",
-].join("\n");
-
-export const cat = [
-  "",
-  "   /\\___/\\",
-  "  /       \\",
-  " (  o   o  )",
-  "  \\  =Y=  /",
-  "   '-. .-'",
-  "   /     \\    _",
-  "  /       \\  ( \\",
-  " |         |  ) )",
-  " |  |   |  | / /",
-  " |  |   |  |/ /",
-  " (__|___|__)-'",
-].join("\n");
-
-// Six rows, the height of the sky between the aqueduct and the castle's top.
-export const rider = [
-  "     |>",
-  "     |  o",
-  "     | /|\\   ,,",
-  "  .__|_/_\\__/ '\\",
-  " /(        /'--'",
-  "  /\\'----/\\",
-].join("\n");
-
-// As wide as two bays, so it stands where the last two would.
-export const castle = [
-  "           |>           ",
-  "           |            ",
-  "       _   _   _        ",
-  "      | |_| |_| |       ",
-  "      |--.---.--|       ",
-  " _   _|   .^.   |_   _  ",
-  "| |_| | _ | | _ | |_| | ",
-  "|    :|   '-'  :|    :| ",
-  "|  | :|_________|  | :| ",
-  "|  | :|_|_|_|_|_|  | :| ",
-  "|    :|  .---. :|    :| ",
-  "|  | :| /|||||\\:|  | :| ",
-  "|  | :| ||||||| |  | :| ",
-  "|    :| ||||||| |    :| ",
-  "|____:|_|||||||_|____:| ",
 ].join("\n");

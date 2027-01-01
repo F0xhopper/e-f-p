@@ -1,8 +1,8 @@
+import { sword } from "./art";
 import { BANNER } from "./banner";
 import { profile } from "./content";
 import { MARK_WIDTH, drawMark, hasMark } from "./marks";
 import type { Project, Section } from "./projects";
-import { drawAqueduct, drawCastle, drawSword } from "./scenes";
 
 // The page as plain text, laid out for a terminal of 80 columns.
 
@@ -39,17 +39,6 @@ function project(p: Project) {
   );
 }
 
-// The castle stands six rows taller than the aqueduct that leads to it.
-function landscape() {
-  const castle = drawCastle(0, -1).split("\n");
-  const aqueduct = drawAqueduct(0).split("\n");
-  const above = castle.length - aqueduct.length;
-  const width = Math.floor((WIDTH - castle[castle.length - 1].length) / 12) * 12;
-  return castle.map(
-    (row, i) => (aqueduct[i - above] ?? "").slice(0, width).padEnd(width) + row
-  );
-}
-
 export function writeManual(sections: Section[]) {
   const label = Math.max(...profile.links.map((l) => l.label.length)) + 2;
   const lines = [
@@ -61,14 +50,12 @@ export function writeManual(sections: Section[]) {
       (l) => l.label.padEnd(label) + l.href.replace("mailto:", "")
     ),
     "",
-    drawSword(WIDTH),
+    sword,
     ...sections.flatMap(({ name, projects }) => [
       "",
       name.toUpperCase(),
       ...projects.flatMap((p) => ["", ...project(p)]),
     ]),
-    "",
-    ...landscape(),
   ];
   return (
     lines
