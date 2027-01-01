@@ -21,7 +21,7 @@ function wrap(text: string, width: number) {
 function project(p: Project) {
   const width = WIDTH - MARK;
   const text = [
-    p.title.padEnd(width - 4) + (p.year ?? ""),
+    p.title,
     p.tagline,
     "",
     ...(p.description ? [...wrap(p.description, width), ""] : []),

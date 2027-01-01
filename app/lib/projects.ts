@@ -8,7 +8,6 @@ export const groups = ["AI", "Products", "Tools"] as const;
 export type Project = {
   slug: string;
   title: string;
-  year?: string;
   tagline: string;
   stack: string[];
   description?: string;
@@ -25,7 +24,6 @@ const localProjects: Project[] = [
   {
     slug: "lumen",
     title: "Lumen",
-    year: "2026",
     order: 10,
     group: "AI",
     tagline: "Study companion for the Summa Theologica",
@@ -40,7 +38,6 @@ const localProjects: Project[] = [
   {
     slug: "cognita-mcp",
     title: "Cognita",
-    year: "2026",
     order: 20,
     group: "AI",
     tagline: "MCP server for searching your own library",
@@ -54,7 +51,6 @@ const localProjects: Project[] = [
   {
     slug: "peritus",
     title: "Peritus",
-    year: "2026",
     order: 30,
     group: "AI",
     tagline: "Research agent that builds a vetted library",
@@ -68,7 +64,6 @@ const localProjects: Project[] = [
   {
     slug: "webhq-chatbot",
     title: "WebHQ Chatbot",
-    year: "2026",
     order: 40,
     group: "AI",
     tagline: "Website chatbot that sticks to the facts",
@@ -82,7 +77,6 @@ const localProjects: Project[] = [
   {
     slug: "logica",
     title: "Logica",
-    year: "2026",
     order: 50,
     group: "AI",
     tagline: "Turns arguments into interactive maps",
@@ -96,7 +90,6 @@ const localProjects: Project[] = [
   {
     slug: "rebind",
     title: "Rebind",
-    year: "2026",
     order: 60,
     group: "AI",
     tagline: "Turns scans of old books into clean ebooks",
@@ -108,7 +101,6 @@ const localProjects: Project[] = [
   {
     slug: "importo",
     title: "Importo",
-    year: "2025",
     order: 70,
     group: "Products",
     tagline: "Shopify app that turns files into products",
@@ -122,7 +114,6 @@ const localProjects: Project[] = [
   {
     slug: "acta",
     title: "Acta",
-    year: "2026",
     order: 80,
     group: "Products",
     tagline: "Web studio that runs itself",
@@ -136,7 +127,6 @@ const localProjects: Project[] = [
   {
     slug: "studio-apply",
     title: "Studio Apply",
-    year: "2025",
     order: 90,
     group: "Products",
     tagline: "Client portal for creative studios",
@@ -150,7 +140,6 @@ const localProjects: Project[] = [
   {
     slug: "lingua",
     title: "Lingua",
-    year: "2026",
     order: 100,
     group: "Tools",
     tagline: "Daily Latin reading tutor",
@@ -164,7 +153,6 @@ const localProjects: Project[] = [
   {
     slug: "altum",
     title: "Altum",
-    year: "2026",
     order: 110,
     group: "Tools",
     tagline: "Deep work timer for the terminal",
@@ -178,7 +166,6 @@ const localProjects: Project[] = [
   {
     slug: "origin",
     title: "Origin",
-    year: "2026",
     order: 120,
     group: "Tools",
     tagline: "Terminal time machine for word origins",
@@ -192,7 +179,6 @@ const localProjects: Project[] = [
   {
     slug: "festa",
     title: "Festa",
-    year: "2026",
     order: 130,
     group: "Tools",
     tagline: "Traditional Roman calendar for Obsidian",

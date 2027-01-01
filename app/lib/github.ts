@@ -96,7 +96,6 @@ function toProject(repo: Repo, m: Record<string, unknown>): Project {
   return {
     slug: repo.name.toLowerCase(),
     title: str(m.title) ?? repo.name,
-    year: str(m.year) ?? repo.created_at.slice(0, 4),
     tagline: str(m.tagline) ?? repo.description ?? "",
     description: str(m.description),
     stack: stack.length

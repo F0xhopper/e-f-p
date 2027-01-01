@@ -54,21 +54,18 @@ function primaryLink(p: Project) {
   return p.links.find((l) => l.label === "site") ?? p.links[0];
 }
 
-function TitleRow({ p }: { p: Project }) {
+function Title({ p }: { p: Project }) {
   const link = primaryLink(p);
   return (
-    <div className="flex items-baseline justify-between gap-[2ch]">
-      <h3 className="scroll-my-6 font-bold">
-        {link ? (
-          <a href={link.href} target="_blank" rel="noopener noreferrer">
-            {p.title}
-          </a>
-        ) : (
-          p.title
-        )}
-      </h3>
-      {p.year && <span className="shrink-0 text-fg-dim">{p.year}</span>}
-    </div>
+    <h3 className="scroll-my-6 font-bold">
+      {link ? (
+        <a href={link.href} target="_blank" rel="noopener noreferrer">
+          {p.title}
+        </a>
+      ) : (
+        p.title
+      )}
+    </h3>
   );
 }
 
@@ -81,7 +78,7 @@ function ProjectCard({ p }: { p: Project }) {
         <div className="mark" />
       )}
       <div>
-        <TitleRow p={p} />
+        <Title p={p} />
         <p className="text-balance [overflow-wrap:anywhere]">{p.tagline}</p>
       </div>
       <div className="details">
