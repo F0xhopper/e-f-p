@@ -1,11 +1,8 @@
 import { Fragment } from "react";
-import { Ship } from "./components/Ascii";
 import Banner from "./components/Banner";
 import CommandLine from "./components/CommandLine";
-import Mark from "./components/Mark";
 import VimKeys from "./components/VimKeys";
 import { profile } from "./lib/content";
-import { hasMark } from "./lib/marks";
 import { getSections, type Project } from "./lib/projects";
 
 // Project data comes from GitHub; re-read it at most once an hour.
@@ -71,44 +68,33 @@ function Title({ p }: { p: Project }) {
 
 function ProjectCard({ p }: { p: Project }) {
   return (
-    <li className="project scroll-my-6">
-      {hasMark(p.slug) ? (
-        <Mark slug={p.slug} />
-      ) : (
-        <div className="mark" />
+    <li className="scroll-my-6">
+      <Title p={p} />
+      <p className="text-balance [overflow-wrap:anywhere]">{p.tagline}</p>
+      {p.description && (
+        <p className="mt-6 text-pretty text-fg-mid [overflow-wrap:anywhere]">
+          {p.description}
+        </p>
       )}
-      <div>
-        <Title p={p} />
-        <p className="text-balance [overflow-wrap:anywhere]">{p.tagline}</p>
-      </div>
-      <div className="details">
-        {p.description && (
-          <p className="text-pretty text-fg-mid [overflow-wrap:anywhere]">
-            {p.description}
-          </p>
-        )}
-        {p.stack.length > 0 && (
-          <p className="mt-6 text-pretty text-fg-dim [overflow-wrap:anywhere]">
-            {p.stack.map((name, i) => (
-              <Fragment key={name}>
-                {i > 0 && " "}
-                <span className="whitespace-nowrap">
-                  {name}
-                  {i < p.stack.length - 1 && ","}
-                </span>
-              </Fragment>
-            ))}
-          </p>
-        )}
-      </div>
+      {p.stack.length > 0 && (
+        <p className="mt-6 text-pretty text-fg-dim [overflow-wrap:anywhere]">
+          {p.stack.map((name, i) => (
+            <Fragment key={name}>
+              {i > 0 && " "}
+              <span className="whitespace-nowrap">
+                {name}
+                {i < p.stack.length - 1 && ","}
+              </span>
+            </Fragment>
+          ))}
+        </p>
+      )}
     </li>
   );
 }
 
 export default async function Home() {
   const sections = await getSections();
-  // The ship takes the first empty cell at the end of a group.
-  const harbour = sections.find((s) => s.projects.length % 2 === 1);
   return (
     <main className="term mx-auto max-w-[124ch] px-[2ch] py-12 text-fg">
       <header className="cols gap-y-6">
@@ -130,11 +116,6 @@ export default async function Home() {
               {section.projects.map((p) => (
                 <ProjectCard key={p.slug} p={p} />
               ))}
-              {section === harbour && (
-                <li>
-                  <Ship />
-                </li>
-              )}
             </ul>
           </section>
         ))}

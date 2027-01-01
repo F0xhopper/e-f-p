@@ -1,12 +1,10 @@
 import { BANNER } from "./banner";
 import { profile } from "./content";
-import { MARK_WIDTH, drawMark, hasMark } from "./marks";
 import type { Project, Section } from "./projects";
 
 // The page as plain text, laid out for a terminal of 80 columns.
 
 const WIDTH = 78;
-const MARK = MARK_WIDTH + 2;
 
 function wrap(text: string, width: number) {
   const lines = [""];
@@ -19,23 +17,18 @@ function wrap(text: string, width: number) {
 }
 
 function project(p: Project) {
-  const width = WIDTH - MARK;
-  const text = [
+  return [
     p.title,
     p.tagline,
     "",
-    ...(p.description ? [...wrap(p.description, width), ""] : []),
+    ...(p.description ? [...wrap(p.description, WIDTH), ""] : []),
     // A name of two words stays on one line.
     ...wrap(
       p.stack.map((s) => s.replaceAll(" ", "\u00a0")).join(", "),
-      width
+      WIDTH
     ).map((line) => line.replaceAll("\u00a0", " ")),
     ...p.links.map((link) => link.href),
   ];
-  const mark = hasMark(p.slug) ? drawMark(p.slug, -1).trimEnd().split("\n") : [];
-  return Array.from({ length: Math.max(text.length, mark.length) }, (_, i) =>
-    (mark[i] ?? "").padEnd(MARK).concat(text[i] ?? "")
-  );
 }
 
 export function writeManual(sections: Section[]) {
@@ -52,7 +45,7 @@ export function writeManual(sections: Section[]) {
     ...sections.flatMap(({ name, projects }) => [
       "",
       name.toUpperCase(),
-      ...projects.flatMap((p) => ["", ...project(p)]),
+      ...projects.flatMap((p) => ["", ...project(p), ""]),
     ]),
   ];
   return (
@@ -60,6 +53,7 @@ export function writeManual(sections: Section[]) {
       .join("\n")
       .split("\n")
       .map((line) => line.trimEnd())
-      .join("\n") + "\n"
+      .join("\n")
+      .trimEnd() + "\n"
   );
 }

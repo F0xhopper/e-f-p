@@ -93,76 +93,17 @@ samp {
   }
 }
 
-/* Drawings: rows closer than the text's, three to every two lines. They shrink
-   only when 38 characters no longer fit the screen. */
-.ascii,
-.voyage {
+/* The drawing on the 404 page: rows closer than the text's, three to every two
+   lines. It shrinks only when 38 characters no longer fit the screen. */
+.ascii {
   font-size: min(1em, calc((100vw - 2.25rem) / 23));
   line-height: calc(var(--line) * 2 / 3);
 }
 
-.voyage .ascii {
-  font-size: inherit;
-}
-
-.voyage {
-  width: round(down, 100%, 1ch);
-  position: relative;
-  overflow: hidden;
-}
-.ship {
-  position: absolute;
-  top: 0;
-  left: round(down, (100% - 29ch) * 0.7, 1ch);
-  background: var(--bg);
-}
 /* A group's name, in capitals a space apart. */
 .chapter {
   text-transform: uppercase;
   letter-spacing: 1ch;
-}
-
-/* A project: its small drawing beside the text. On a phone the details go below
-   both. */
-.project {
-  display: grid;
-  grid-template-columns: 18ch minmax(0, 1fr);
-  column-gap: 2ch;
-}
-/* The smallest phones have no room beside the drawing. */
-@media (width < 22rem) {
-  .project {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--line);
-  }
-}
-.details {
-  grid-column: 1 / -1;
-}
-@media (width >= 22rem) {
-  .details {
-    margin-top: var(--line);
-  }
-}
-@media (width >= 40rem) {
-  .mark {
-    grid-row: 1 / 3;
-  }
-  .project {
-    grid-template-rows: auto 1fr;
-  }
-  .details {
-    grid-column: 2;
-  }
-}
-
-.mark,
-.voyage {
-  color: var(--fg-mid);
-}
-.voyage:hover,
-.project:is(:hover, :focus-within) .mark {
-  color: var(--fg);
 }
 
 /* Vim's last line, which only shows once someone types a colon. */

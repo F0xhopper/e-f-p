@@ -3,10 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TICK } from "../lib/scenes";
 
-// The command line pokes drawings by name with this event.
-export const POKE = "poke-drawing";
-
-const REST = { t: 0, since: -1, pokes: 0 };
+const REST = { t: 0, since: -1 };
 
 // Whether some of the drawing is highlighted.
 function isSelected(element: Element) {
@@ -19,9 +16,9 @@ function isSelected(element: Element) {
 }
 
 // Ticks while the drawing is on screen. Poking it runs its trick for
-// `duration` ticks. With reduced motion, or unless `ambient`, only the trick moves. It holds still while
-// it is being highlighted, as redrawing the text would lose the selection.
-export function useScene(name: string, duration: number, ambient = true) {
+// `duration` ticks. With reduced motion only the trick moves. It holds still
+// while it is being highlighted, as redrawing the text would lose the selection.
+export function useScene(duration: number) {
   const ref = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState(REST);
 
@@ -33,15 +30,7 @@ export function useScene(name: string, duration: number, ambient = true) {
 
   const poke = useCallback(() => {
     if (isHeld()) return;
-    setFrame((f) => ({ ...f, since: 0, pokes: f.pokes + 1 }));
-  }, [isHeld]);
-
-  // Pokes it unless its trick is already running.
-  const play = useCallback(() => {
-    if (isHeld()) return;
-    setFrame((f) =>
-      f.since >= 0 ? f : { ...f, since: 0, pokes: f.pokes + 1 }
-    );
+    setFrame((f) => ({ ...f, since: 0 }));
   }, [isHeld]);
 
   useEffect(() => {
@@ -53,7 +42,7 @@ export function useScene(name: string, duration: number, ambient = true) {
     const tick = () => {
       if (isHeld()) return;
       setFrame((f) => {
-        if (f.since < 0 && (still.matches || !ambient)) return f;
+        if (f.since < 0 && still.matches) return f;
         const next = f.since < 0 || f.since + 1 >= duration ? -1 : f.since + 1;
         return {
           ...f,
@@ -85,12 +74,6 @@ export function useScene(name: string, duration: number, ambient = true) {
     window.addEventListener("pointercancel", onUp);
     window.addEventListener("blur", onUp);
 
-    const onPoke = (e: Event) => {
-      if ((e as CustomEvent<string>).detail !== name) return;
-      element.scrollIntoView({ block: "center" });
-      poke();
-    };
-    window.addEventListener(POKE, onPoke);
     return () => {
       clearInterval(timer);
       observer.disconnect();
@@ -99,9 +82,8 @@ export function useScene(name: string, duration: number, ambient = true) {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
       window.removeEventListener("blur", onUp);
-      window.removeEventListener(POKE, onPoke);
     };
-  }, [name, duration, ambient, poke, isHeld]);
+  }, [duration, isHeld]);
 
-  return { ref, poke, play, isHeld, ...frame };
+  return { ref, poke, ...frame };
 }

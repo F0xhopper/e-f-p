@@ -54,7 +54,7 @@ export default function VimKeys({ listId }: { listId: string }) {
         return go(visible < 0 ? last : visible);
       }
 
-      // Move by where the links are on screen, as drawings take some cells. j and
+      // Move by where the links are on screen, as a group can end in a gap. j and
       // k go to the nearest row, and there to the link closest across.
       const from = links[current].getBoundingClientRect();
       const horizontal = e.key === "h" || e.key === "l";

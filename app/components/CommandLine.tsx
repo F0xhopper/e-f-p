@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { POKE } from "./useScene";
-
-const DRAWINGS: Record<string, string> = {
-  sail: "ship",
-  flip: "altum",
-};
 
 const REPLIES: Record<string, string> = {
   q: "E37: No write since last change (add ! to override)",
   "q!": "Nice try. The tab has its own close button.",
   w: "E45: 'readonly' option is set (add ! to override)",
   "w!": "E212: Can't open file for writing",
-  help: ":sail  :flip  :1 to :12  :q",
+  help: ":1 to :12  :q",
   emacs: "E492: Not an editor command. Not an editor, either.",
   sudo: "You are not in the sudoers file. This incident will be reported.",
 };
@@ -62,12 +56,6 @@ export default function CommandLine({ listId }: { listId: string }) {
       const links = document.querySelectorAll<HTMLElement>(`#${listId} h3 a`);
       // Like Vim, a line past the end goes to the last one.
       links[Math.min(Math.max(Number(command), 1), links.length) - 1]?.focus();
-      return;
-    }
-    if (Object.hasOwn(DRAWINGS, command)) {
-      window.dispatchEvent(
-        new CustomEvent(POKE, { detail: DRAWINGS[command] })
-      );
       return;
     }
     setReply(
