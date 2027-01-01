@@ -128,7 +128,7 @@ export default async function Home() {
       <div id="projects">
         {sections.map((section) => (
           <section key={section.name} className="mt-18">
-            <h2 className="chapter">{section.name}</h2>
+            <h2 className="chapter font-bold">{section.name}</h2>
             <ul className="cols mt-12 gap-y-12">
               {section.projects.map((p) => (
                 <ProjectCard key={p.slug} p={p} />
