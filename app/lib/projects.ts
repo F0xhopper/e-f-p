@@ -23,10 +23,39 @@ export type Project = {
 // listed is added from its own details, see ./github.ts.
 const localProjects: Project[] = [
   {
+    slug: "lumen",
+    title: "Lumen",
+    year: "2026",
+    order: 10,
+    group: "AI",
+    tagline: "Study companion for the Summa Theologica",
+    stack: ["TypeScript", "Next.js", "Python", "FastAPI", "Pinecone", "OpenAI"],
+    description:
+      "All 512 questions and 2,669 articles in English and Latin, with semantic search, notes, and an agent that cites the passages it read.",
+    links: [
+      { label: "site", href: "https://lumen-five-tau.vercel.app" },
+      { label: "source", href: "https://github.com/F0xhopper/Lumen" },
+    ],
+  },
+  {
+    slug: "cognita-mcp",
+    title: "Cognita",
+    year: "2026",
+    order: 20,
+    group: "AI",
+    tagline: "MCP server for searching your own library",
+    stack: ["Python", "MCP", "Postgres", "pgvector", "Claude API"],
+    description:
+      "Add your PDFs and EPUBs, and 15 tools let your AI agent search them by meaning and by exact wording, with citations down to the page.",
+    links: [
+      { label: "source", href: "https://github.com/F0xhopper/Cognita-MCP" },
+    ],
+  },
+  {
     slug: "peritus",
     title: "Peritus",
     year: "2026",
-    order: 10,
+    order: 30,
     group: "AI",
     tagline: "Research agent that builds a vetted library",
     stack: ["Python", "FastAPI", "Postgres", "pgvector", "Rust", "Claude API"],
@@ -40,7 +69,7 @@ const localProjects: Project[] = [
     slug: "webhq-chatbot",
     title: "WebHQ Chatbot",
     year: "2026",
-    order: 20,
+    order: 40,
     group: "AI",
     tagline: "Website chatbot that sticks to the facts",
     stack: ["C#", "Next.js", "MongoDB", "Azure", "OpenAI"],
@@ -49,32 +78,6 @@ const localProjects: Project[] = [
     links: [
       { label: "site", href: "https://webhq.uk" },
     ],
-  },
-  {
-    slug: "cognita-mcp",
-    title: "Cognita",
-    year: "2026",
-    order: 30,
-    group: "AI",
-    tagline: "MCP server for searching your own library",
-    stack: ["Python", "MCP", "Postgres", "pgvector", "Claude API"],
-    description:
-      "Add your PDFs and EPUBs, and 15 tools let your AI agent search them by meaning and by exact wording, with citations down to the page.",
-    links: [
-      { label: "source", href: "https://github.com/F0xhopper/Cognita-MCP" },
-    ],
-  },
-  {
-    slug: "rebind",
-    title: "Rebind",
-    year: "2026",
-    order: 40,
-    group: "AI",
-    tagline: "Turns scans of old books into clean ebooks",
-    stack: ["Python", "Claude", "GPT", "Gemini", "Mistral OCR", "llama.cpp"],
-    description:
-      "Reads every page twice, with an AI model and a conventional OCR engine, and flags each word they disagree on, so nothing gets quietly rewritten. Chosen by testing ten models on pages printed between 1743 and 1924.",
-    links: [],
   },
   {
     slug: "logica",
@@ -91,19 +94,16 @@ const localProjects: Project[] = [
     ],
   },
   {
-    slug: "lumen",
-    title: "Lumen",
+    slug: "rebind",
+    title: "Rebind",
     year: "2026",
     order: 60,
     group: "AI",
-    tagline: "Study companion for the Summa Theologica",
-    stack: ["TypeScript", "Next.js", "Python", "FastAPI", "Pinecone", "OpenAI"],
+    tagline: "Turns scans of old books into clean ebooks",
+    stack: ["Python", "Claude", "GPT", "Gemini", "Mistral OCR", "llama.cpp"],
     description:
-      "All 512 questions and 2,669 articles in English and Latin, with semantic search, notes, and an agent that cites the passages it read.",
-    links: [
-      { label: "site", href: "https://lumen-five-tau.vercel.app" },
-      { label: "source", href: "https://github.com/F0xhopper/Lumen" },
-    ],
+      "Reads every page twice, with an AI model and a conventional OCR engine, and flags each word they disagree on, so nothing gets quietly rewritten. Chosen by testing ten models on pages printed between 1743 and 1924.",
+    links: [],
   },
   {
     slug: "importo",
@@ -120,24 +120,10 @@ const localProjects: Project[] = [
     ],
   },
   {
-    slug: "studio-apply",
-    title: "Studio Apply",
-    year: "2025",
-    order: 80,
-    group: "Products",
-    tagline: "Client portal for creative studios",
-    stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
-    description:
-      "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
-    links: [
-      { label: "site", href: "https://studioapply.com" },
-    ],
-  },
-  {
     slug: "acta",
     title: "Acta",
     year: "2026",
-    order: 90,
+    order: 80,
     group: "Products",
     tagline: "Web studio that runs itself",
     stack: ["TypeScript", "Claude Code", "Next.js", "Playwright", "Hono", "Vercel"],
@@ -145,6 +131,20 @@ const localProjects: Project[] = [
       "It has checked over 5,500 local businesses. The ones it picks get a finished website before anyone contacts them. I only approve the sites and answer replies.",
     links: [
       { label: "site", href: "https://actastudio.co.uk" },
+    ],
+  },
+  {
+    slug: "studio-apply",
+    title: "Studio Apply",
+    year: "2025",
+    order: 90,
+    group: "Products",
+    tagline: "Client portal for creative studios",
+    stack: ["TypeScript", "Next.js", "NestJS", "Supabase", "BullMQ"],
+    description:
+      "Projects, leads, freelancers, email campaigns and PDF invoices in one place. Each studio gets its own subdomain, branding and data.",
+    links: [
+      { label: "site", href: "https://studioapply.com" },
     ],
   },
   {
